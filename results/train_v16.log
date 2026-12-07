@@ -1,0 +1,43 @@
+[info] 547 œuvres chargées depuis data\raw\gold_standard\gold_dataset.json.
+[info] 447 œuvres enrichies depuis le dump AIC.
+[info] 1140 candidats lus depuis results\feature_table_v16_fix.pkl ; options : {'n_splits': 5, 'regularization_values': (0.1, 1.0, 10.0), 'minimum_recall': 0.5, 'minimum_positive_groups': 5, 'minimum_prediction_groups': 5, 'minimum_predictions': 5, 'threshold_margin': 0.05, 'prediction_model': 'fold_average', 'inner_repeats': 5, 'pooled_levels': True, 'extra_feature_columns': ['llm_depicts_place', 'llm_role_depicted', 'llm_role_origin', 'llm_role_mentioned', 'llm_in_depicted_place', 'llm_verified_place'], 'extra_feature_levels': ['exact_place', 'neighborhood', 'city']}
+
+=== Seuils par niveau (précision empirique OOF) ===
+  exact_place      seuil=0.859 précision OOF=1.000 rappel OOF=0.070 support=8 groupes+=84
+  neighborhood     seuil=0.890 précision OOF=1.000 rappel OOF=0.046 support=6 groupes+=100
+  city             seuil=0.938 précision OOF=0.952 rappel OOF=0.227 support=83 groupes+=199
+  region           seuil=0.972 précision OOF=0.958 rappel OOF=0.054 support=24 groupes+=214
+  country          seuil=0.980 précision OOF=0.958 rappel OOF=0.178 support=96 groupes+=240
+
+=== Décision hiérarchique par œuvre (OOF de réglage, indicatif) ===
+  précision=0.937 rappel=0.306 FP=6 FN=202 lieux mal prédits=3
+  rappel minimal 0.50 atteint: False
+  Note: les seuils OOF sont réglés sur ces folds; ces métriques ne sont pas une estimation finale indépendante.
+
+=== Déployabilité par niveau (validation externe) ===
+  exact_place      précision=1.000 [0.57 – 1.00] (5/5) groupes=4 déployé=False
+  neighborhood     précision=1.000 [0.61 – 1.00] (6/6) groupes=5 déployé=False
+  city             précision=0.968 [0.89 – 0.99] (60/62) groupes=50 déployé=True
+  region           précision=0.909 [0.62 – 0.98] (10/11) groupes=10 déployé=False
+  country          précision=0.915 [0.82 – 0.96] (54/59) groupes=50 déployé=True
+[info] Niveaux activés: ['city', 'country']
+
+=== Validation externe groupée par cible (estimation hors-fold) ===
+  œuvres évaluées=482 (+16 utilisées seulement à l'entraînement: precise_keywords)
+  précision=0.918 [0.85 – 0.96] rappel=0.320 FP=8 FN=189 lieux mal prédits=3 folds=5
+[avertissement] Le rappel externe est sous le minimum demandé; les cibles de précision n'ont pas été relâchées.
+
+=== Validation externe répétée (20 découpages mélangés) ===
+  précision=0.898 ± 0.021 rappel=0.348 ± 0.036 TP=96.7 ± 10.0 FP=11.0 ± 2.6
+  Œuvres publiées à chaque niveau (tous les niveaux qui ont un seuil):
+  exact_place      précision moy.=0.978 cumulée=0.960 [0.89 – 0.99] prédictions=3.8 FP=0.1 par découpage, découpages avec prédictions=20/20
+  neighborhood     précision moy.=0.917 cumulée=0.902 [0.82 – 0.95] prédictions=4.1 FP=0.4 par découpage, découpages avec prédictions=14/20
+  city             précision moy.=0.934 cumulée=0.933 [0.92 – 0.95] prédictions=55.0 FP=3.7 par découpage, découpages avec prédictions=20/20
+  region           précision moy.=0.682 cumulée=0.662 [0.58 – 0.73] prédictions=7.5 FP=2.5 par découpage, découpages avec prédictions=20/20
+  country          précision moy.=0.887 cumulée=0.887 [0.86 – 0.91] prédictions=37.3 FP=4.2 par découpage, découpages avec prédictions=20/20
+  Note: avec plusieurs découpages, la publication est décidée ici (règle D): moyenne >= précision de publication et borne basse de Wilson (95 %, cumulée) >= celle-ci - 0.05.
+[info] Règle de déploiement: mean precision over shuffled partitions >= 0.80 and pooled Wilson lower bound >= 0.80 - 0.05
+[info] Niveaux actifs (seuil trouvé): ['exact_place', 'neighborhood', 'city', 'region', 'country']
+[info] Niveaux activés: ['city', 'country']
+
+[ok] Modèle sauvegardé dans results\model_hierarchical_v16.joblib

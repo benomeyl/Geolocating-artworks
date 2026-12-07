@@ -1,0 +1,18 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[info] 1000 œuvres tirées (seed=42), hors gold standard.
+[info] 1000 œuvres enrichies depuis le dump AIC.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  24%|██▎       | 47/199 [00:00<00:00, 446.18it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1325.80it/s]
+[transformers] You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+D:\Personnel et Travail\EPFL\Geolocating-artworks\.venv\Lib\site-packages\torch\jit\_script.py:1485: FutureWarning: `torch.jit.script` is not supported in Python 3.14+ and may break. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 2603.76it/s]
+Nominatim lookup failed for 'Nubia, Egypt': HTTPSConnectionPool(host='nominatim.openstreetmap.org', port=443): Read timed out. (read timeout=10)
+Nominatim lookup failed for 'Nubia, Egypt': HTTPSConnectionPool(host='nominatim.openstreetmap.org', port=443): Read timed out. (read timeout=10)
+Nominatim lookup failed for 'Lake Forest, USA': HTTPSConnectionPool(host='nominatim.openstreetmap.org', port=443): Read timed out. (read timeout=10)
+Nominatim lookup failed for 'Altena, Germany': HTTPSConnectionPool(host='nominatim.openstreetmap.org', port=443): Read timed out. (read timeout=10)
+Nominatim reverse lookup failed for reverse:51.29994,7.67513: HTTPSConnectionPool(host='nominatim.openstreetmap.org', port=443): Read timed out. (read timeout=10)
+Nominatim bounded lookup failed for 'United Church||cc=us|vb=-87.98,41.18,-87.38,41.78': HTTPSConnectionPool(host='nominatim.openstreetmap.org', port=443): Read timed out. (read timeout=10)
+Nominatim bounded lookup failed for 'Doune Castle||cc=gb|vb=-2.79,57.37,-2.19,57.97': HTTPSConnectionPool(host='nominatim.openstreetmap.org', port=443): Read timed out. (read timeout=10)
+[info] Statuts: {'uncertain': 293, 'no_candidate': 631, 'depicted': 76}
+[info] Niveaux prédits: {'country': 46, 'city': 30}
+[ok] Résultats écrits dans results\test_sample_1000_v16.csv
