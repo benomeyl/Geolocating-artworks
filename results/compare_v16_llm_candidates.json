@@ -1,0 +1,4166 @@
+{
+ "v16-add": {
+  "table": "results/feature_table_v16_add.pkl",
+  "options": {
+   "n_splits": 5,
+   "regularization_values": [
+    0.1,
+    1.0,
+    10.0
+   ],
+   "minimum_recall": 0.5,
+   "minimum_positive_groups": 5,
+   "minimum_prediction_groups": 5,
+   "minimum_predictions": 5,
+   "threshold_margin": 0.05,
+   "prediction_model": "fold_average",
+   "inner_repeats": 5,
+   "pooled_levels": true,
+   "extra_feature_columns": [
+    "llm_depicts_place",
+    "llm_role_depicted",
+    "llm_role_origin",
+    "llm_role_mentioned",
+    "llm_in_depicted_place",
+    "llm_verified_place"
+   ],
+   "extra_feature_levels": [
+    "exact_place",
+    "neighborhood",
+    "city"
+   ]
+  },
+  "summary": {
+   "deployed": [
+    "city",
+    "country"
+   ],
+   "published_tp": 1607,
+   "published_fp": 151
+  },
+  "runs": [
+   {
+    "fold_count": 5,
+    "true_positives": 75,
+    "false_positives": 7,
+    "true_negatives": 200,
+    "false_negatives": 203,
+    "mislocated_count": 3,
+    "precision": 0.9146341463414634,
+    "recall": 0.2697841726618705,
+    "f1": 0.41666666666666663,
+    "accuracy": 0.5705394190871369,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 1.0,
+      "recall": 0.02127659574468085,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 46,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 143
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.038461538461538464,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 25,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 68
+     },
+     "city": {
+      "precision": 0.9454545454545454,
+      "recall": 0.16149068322981366,
+      "true_positives": 52,
+      "false_positives": 3,
+      "false_negatives": 270,
+      "predictions": 55,
+      "prediction_groups": 39,
+      "evaluated_candidates": 679
+     },
+     "region": {
+      "precision": 0.8823529411764706,
+      "recall": 0.03759398496240601,
+      "true_positives": 15,
+      "false_positives": 2,
+      "false_negatives": 384,
+      "predictions": 17,
+      "prediction_groups": 13,
+      "evaluated_candidates": 750
+     },
+     "country": {
+      "precision": 0.94,
+      "recall": 0.09418837675350701,
+      "true_positives": 47,
+      "false_positives": 3,
+      "false_negatives": 452,
+      "predictions": 50,
+      "prediction_groups": 44,
+      "evaluated_candidates": 837
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 1,
+      "true_positives": 1,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "neighborhood": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "city": {
+      "predictions": 51,
+      "true_positives": 48,
+      "false_positives": 3,
+      "precision": 0.9411764705882353
+     },
+     "region": {
+      "predictions": 5,
+      "true_positives": 4,
+      "false_positives": 1,
+      "precision": 0.8
+     },
+     "country": {
+      "predictions": 25,
+      "true_positives": 22,
+      "false_positives": 3,
+      "precision": 0.88
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 0
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 76,
+    "false_positives": 10,
+    "true_negatives": 200,
+    "false_negatives": 202,
+    "mislocated_count": 6,
+    "precision": 0.8837209302325582,
+    "recall": 0.2733812949640288,
+    "f1": 0.4175824175824176,
+    "accuracy": 0.5726141078838174,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 20,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 74
+     },
+     "neighborhood": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 22,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 81
+     },
+     "city": {
+      "precision": 0.9387755102040817,
+      "recall": 0.14285714285714285,
+      "true_positives": 46,
+      "false_positives": 3,
+      "false_negatives": 276,
+      "predictions": 49,
+      "prediction_groups": 41,
+      "evaluated_candidates": 679
+     },
+     "region": {
+      "precision": 0.8095238095238095,
+      "recall": 0.042606516290726815,
+      "true_positives": 17,
+      "false_positives": 4,
+      "false_negatives": 382,
+      "predictions": 21,
+      "prediction_groups": 17,
+      "evaluated_candidates": 750
+     },
+     "country": {
+      "precision": 0.9076923076923077,
+      "recall": 0.11823647294589178,
+      "true_positives": 59,
+      "false_positives": 6,
+      "false_negatives": 440,
+      "predictions": 65,
+      "prediction_groups": 52,
+      "evaluated_candidates": 837
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "neighborhood": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "city": {
+      "predictions": 48,
+      "true_positives": 45,
+      "false_positives": 3,
+      "precision": 0.9375
+     },
+     "region": {
+      "predictions": 7,
+      "true_positives": 5,
+      "false_positives": 2,
+      "precision": 0.7142857142857143
+     },
+     "country": {
+      "predictions": 31,
+      "true_positives": 26,
+      "false_positives": 5,
+      "precision": 0.8387096774193549
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 1
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 92,
+    "false_positives": 11,
+    "true_negatives": 197,
+    "false_negatives": 186,
+    "mislocated_count": 4,
+    "precision": 0.8932038834951457,
+    "recall": 0.33093525179856115,
+    "f1": 0.48293963254593175,
+    "accuracy": 0.5995850622406639,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": null,
+      "recall": null,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 0
+     },
+     "neighborhood": {
+      "precision": 0.8,
+      "recall": 0.0975609756097561,
+      "true_positives": 4,
+      "false_positives": 1,
+      "false_negatives": 37,
+      "predictions": 5,
+      "prediction_groups": 5,
+      "evaluated_candidates": 123
+     },
+     "city": {
+      "precision": 0.9615384615384616,
+      "recall": 0.15527950310559005,
+      "true_positives": 50,
+      "false_positives": 2,
+      "false_negatives": 272,
+      "predictions": 52,
+      "prediction_groups": 38,
+      "evaluated_candidates": 679
+     },
+     "region": {
+      "precision": 0.631578947368421,
+      "recall": 0.03007518796992481,
+      "true_positives": 12,
+      "false_positives": 7,
+      "false_negatives": 387,
+      "predictions": 19,
+      "prediction_groups": 15,
+      "evaluated_candidates": 750
+     },
+     "country": {
+      "precision": 0.896551724137931,
+      "recall": 0.156312625250501,
+      "true_positives": 78,
+      "false_positives": 9,
+      "false_negatives": 421,
+      "predictions": 87,
+      "prediction_groups": 71,
+      "evaluated_candidates": 837
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "neighborhood": {
+      "predictions": 5,
+      "true_positives": 4,
+      "false_positives": 1,
+      "precision": 0.8
+     },
+     "city": {
+      "predictions": 44,
+      "true_positives": 43,
+      "false_positives": 1,
+      "precision": 0.9772727272727273
+     },
+     "region": {
+      "predictions": 8,
+      "true_positives": 4,
+      "false_positives": 4,
+      "precision": 0.5
+     },
+     "country": {
+      "predictions": 46,
+      "true_positives": 41,
+      "false_positives": 5,
+      "precision": 0.8913043478260869
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 2
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 71,
+    "false_positives": 7,
+    "true_negatives": 199,
+    "false_negatives": 207,
+    "mislocated_count": 2,
+    "precision": 0.9102564102564102,
+    "recall": 0.25539568345323743,
+    "f1": 0.398876404494382,
+    "accuracy": 0.5601659751037344,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 1.0,
+      "recall": 0.07142857142857142,
+      "true_positives": 2,
+      "false_positives": 0,
+      "false_negatives": 26,
+      "predictions": 2,
+      "prediction_groups": 2,
+      "evaluated_candidates": 129
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.0196078431372549,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 50,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 152
+     },
+     "city": {
+      "precision": 0.9473684210526315,
+      "recall": 0.11180124223602485,
+      "true_positives": 36,
+      "false_positives": 2,
+      "false_negatives": 286,
+      "predictions": 38,
+      "prediction_groups": 30,
+      "evaluated_candidates": 679
+     },
+     "region": {
+      "precision": 0.6666666666666666,
+      "recall": 0.020050125313283207,
+      "true_positives": 8,
+      "false_positives": 4,
+      "false_negatives": 391,
+      "predictions": 12,
+      "prediction_groups": 11,
+      "evaluated_candidates": 750
+     },
+     "country": {
+      "precision": 0.9272727272727272,
+      "recall": 0.10220440881763528,
+      "true_positives": 51,
+      "false_positives": 4,
+      "false_negatives": 448,
+      "predictions": 55,
+      "prediction_groups": 48,
+      "evaluated_candidates": 837
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 2,
+      "true_positives": 2,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "neighborhood": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "city": {
+      "predictions": 36,
+      "true_positives": 34,
+      "false_positives": 2,
+      "precision": 0.9444444444444444
+     },
+     "region": {
+      "predictions": 7,
+      "true_positives": 4,
+      "false_positives": 3,
+      "precision": 0.5714285714285714
+     },
+     "country": {
+      "predictions": 33,
+      "true_positives": 31,
+      "false_positives": 2,
+      "precision": 0.9393939393939394
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 3
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 91,
+    "false_positives": 10,
+    "true_negatives": 199,
+    "false_negatives": 187,
+    "mislocated_count": 5,
+    "precision": 0.900990099009901,
+    "recall": 0.3273381294964029,
+    "f1": 0.4802110817941953,
+    "accuracy": 0.6016597510373444,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 37,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 140
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.06666666666666667,
+      "true_positives": 3,
+      "false_positives": 0,
+      "false_negatives": 42,
+      "predictions": 3,
+      "prediction_groups": 3,
+      "evaluated_candidates": 149
+     },
+     "city": {
+      "precision": 0.94,
+      "recall": 0.14596273291925466,
+      "true_positives": 47,
+      "false_positives": 3,
+      "false_negatives": 275,
+      "predictions": 50,
+      "prediction_groups": 40,
+      "evaluated_candidates": 679
+     },
+     "region": {
+      "precision": 0.7777777777777778,
+      "recall": 0.017543859649122806,
+      "true_positives": 7,
+      "false_positives": 2,
+      "false_negatives": 392,
+      "predictions": 9,
+      "prediction_groups": 8,
+      "evaluated_candidates": 750
+     },
+     "country": {
+      "precision": 0.9210526315789473,
+      "recall": 0.1402805611222445,
+      "true_positives": 70,
+      "false_positives": 6,
+      "false_negatives": 429,
+      "predictions": 76,
+      "prediction_groups": 65,
+      "evaluated_candidates": 837
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "neighborhood": {
+      "predictions": 3,
+      "true_positives": 3,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "city": {
+      "predictions": 46,
+      "true_positives": 43,
+      "false_positives": 3,
+      "precision": 0.9347826086956522
+     },
+     "region": {
+      "predictions": 4,
+      "true_positives": 2,
+      "false_positives": 2,
+      "precision": 0.5
+     },
+     "country": {
+      "predictions": 48,
+      "true_positives": 43,
+      "false_positives": 5,
+      "precision": 0.8958333333333334
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 4
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 92,
+    "false_positives": 10,
+    "true_negatives": 199,
+    "false_negatives": 186,
+    "mislocated_count": 5,
+    "precision": 0.9019607843137255,
+    "recall": 0.33093525179856115,
+    "f1": 0.4842105263157894,
+    "accuracy": 0.6037344398340249,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 17,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 70
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.0196078431372549,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 50,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 163
+     },
+     "city": {
+      "precision": 0.9464285714285714,
+      "recall": 0.16459627329192547,
+      "true_positives": 53,
+      "false_positives": 3,
+      "false_negatives": 269,
+      "predictions": 56,
+      "prediction_groups": 41,
+      "evaluated_candidates": 679
+     },
+     "region": {
+      "precision": 0.7058823529411765,
+      "recall": 0.03007518796992481,
+      "true_positives": 12,
+      "false_positives": 5,
+      "false_negatives": 387,
+      "predictions": 17,
+      "prediction_groups": 15,
+      "evaluated_candidates": 750
+     },
+     "country": {
+      "precision": 0.9154929577464789,
+      "recall": 0.13026052104208416,
+      "true_positives": 65,
+      "false_positives": 6,
+      "false_negatives": 434,
+      "predictions": 71,
+      "prediction_groups": 62,
+      "evaluated_candidates": 837
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "neighborhood": {
+      "predictions": 1,
+      "true_positives": 1,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "city": {
+      "predictions": 55,
+      "true_positives": 52,
+      "false_positives": 3,
+      "precision": 0.9454545454545454
+     },
+     "region": {
+      "predictions": 8,
+      "true_positives": 4,
+      "false_positives": 4,
+      "precision": 0.5
+     },
+     "country": {
+      "predictions": 38,
+      "true_positives": 35,
+      "false_positives": 3,
+      "precision": 0.9210526315789473
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 5
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 79,
+    "false_positives": 15,
+    "true_negatives": 195,
+    "false_negatives": 199,
+    "mislocated_count": 6,
+    "precision": 0.8404255319148937,
+    "recall": 0.2841726618705036,
+    "f1": 0.42473118279569894,
+    "accuracy": 0.5684647302904564,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 32,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 139
+     },
+     "neighborhood": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 42,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 147
+     },
+     "city": {
+      "precision": 0.9019607843137255,
+      "recall": 0.14285714285714285,
+      "true_positives": 46,
+      "false_positives": 5,
+      "false_negatives": 276,
+      "predictions": 51,
+      "prediction_groups": 44,
+      "evaluated_candidates": 679
+     },
+     "region": {
+      "precision": 0.7619047619047619,
+      "recall": 0.050473186119873815,
+      "true_positives": 16,
+      "false_positives": 5,
+      "false_negatives": 301,
+      "predictions": 21,
+      "prediction_groups": 17,
+      "evaluated_candidates": 615
+     },
+     "country": {
+      "precision": 0.85,
+      "recall": 0.10220440881763528,
+      "true_positives": 51,
+      "false_positives": 9,
+      "false_negatives": 448,
+      "predictions": 60,
+      "prediction_groups": 52,
+      "evaluated_candidates": 837
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "neighborhood": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "city": {
+      "predictions": 51,
+      "true_positives": 46,
+      "false_positives": 5,
+      "precision": 0.9019607843137255
+     },
+     "region": {
+      "predictions": 10,
+      "true_positives": 7,
+      "false_positives": 3,
+      "precision": 0.7
+     },
+     "country": {
+      "predictions": 33,
+      "true_positives": 26,
+      "false_positives": 7,
+      "precision": 0.7878787878787878
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 6
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 78,
+    "false_positives": 8,
+    "true_negatives": 200,
+    "false_negatives": 200,
+    "mislocated_count": 4,
+    "precision": 0.9069767441860465,
+    "recall": 0.2805755395683453,
+    "f1": 0.42857142857142855,
+    "accuracy": 0.5767634854771784,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 17,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 64
+     },
+     "neighborhood": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 48,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 134
+     },
+     "city": {
+      "precision": 0.9215686274509803,
+      "recall": 0.14596273291925466,
+      "true_positives": 47,
+      "false_positives": 4,
+      "false_negatives": 275,
+      "predictions": 51,
+      "prediction_groups": 37,
+      "evaluated_candidates": 679
+     },
+     "region": {
+      "precision": 0.8181818181818182,
+      "recall": 0.022556390977443608,
+      "true_positives": 9,
+      "false_positives": 2,
+      "false_negatives": 390,
+      "predictions": 11,
+      "prediction_groups": 11,
+      "evaluated_candidates": 750
+     },
+     "country": {
+      "precision": 0.9454545454545454,
+      "recall": 0.10420841683366733,
+      "true_positives": 52,
+      "false_positives": 3,
+      "false_negatives": 447,
+      "predictions": 55,
+      "prediction_groups": 48,
+      "evaluated_candidates": 837
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "neighborhood": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "city": {
+      "predictions": 50,
+      "true_positives": 47,
+      "false_positives": 3,
+      "precision": 0.94
+     },
+     "region": {
+      "predictions": 5,
+      "true_positives": 3,
+      "false_positives": 2,
+      "precision": 0.6
+     },
+     "country": {
+      "predictions": 31,
+      "true_positives": 28,
+      "false_positives": 3,
+      "precision": 0.9032258064516129
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 7
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 82,
+    "false_positives": 9,
+    "true_negatives": 201,
+    "false_negatives": 196,
+    "mislocated_count": 6,
+    "precision": 0.9010989010989011,
+    "recall": 0.2949640287769784,
+    "f1": 0.4444444444444444,
+    "accuracy": 0.5871369294605809,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": null,
+      "recall": null,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 0
+     },
+     "neighborhood": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 24,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 78
+     },
+     "city": {
+      "precision": 0.92,
+      "recall": 0.14285714285714285,
+      "true_positives": 46,
+      "false_positives": 4,
+      "false_negatives": 276,
+      "predictions": 50,
+      "prediction_groups": 41,
+      "evaluated_candidates": 679
+     },
+     "region": {
+      "precision": 0.7777777777777778,
+      "recall": 0.05263157894736842,
+      "true_positives": 21,
+      "false_positives": 6,
+      "false_negatives": 378,
+      "predictions": 27,
+      "prediction_groups": 21,
+      "evaluated_candidates": 750
+     },
+     "country": {
+      "precision": 0.9454545454545454,
+      "recall": 0.10420841683366733,
+      "true_positives": 52,
+      "false_positives": 3,
+      "false_negatives": 447,
+      "predictions": 55,
+      "prediction_groups": 47,
+      "evaluated_candidates": 837
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "neighborhood": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "city": {
+      "predictions": 50,
+      "true_positives": 46,
+      "false_positives": 4,
+      "precision": 0.92
+     },
+     "region": {
+      "predictions": 14,
+      "true_positives": 11,
+      "false_positives": 3,
+      "precision": 0.7857142857142857
+     },
+     "country": {
+      "predictions": 27,
+      "true_positives": 25,
+      "false_positives": 2,
+      "precision": 0.9259259259259259
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 8
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 74,
+    "false_positives": 9,
+    "true_negatives": 200,
+    "false_negatives": 204,
+    "mislocated_count": 5,
+    "precision": 0.891566265060241,
+    "recall": 0.26618705035971224,
+    "f1": 0.40997229916897504,
+    "accuracy": 0.5684647302904564,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 1.0,
+      "recall": 0.02127659574468085,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 46,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 193
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.06976744186046512,
+      "true_positives": 3,
+      "false_positives": 0,
+      "false_negatives": 40,
+      "predictions": 3,
+      "prediction_groups": 3,
+      "evaluated_candidates": 156
+     },
+     "city": {
+      "precision": 0.9152542372881356,
+      "recall": 0.16770186335403728,
+      "true_positives": 54,
+      "false_positives": 5,
+      "false_negatives": 268,
+      "predictions": 59,
+      "prediction_groups": 42,
+      "evaluated_candidates": 679
+     },
+     "region": {
+      "precision": 0.8125,
+      "recall": 0.03258145363408521,
+      "true_positives": 13,
+      "false_positives": 3,
+      "false_negatives": 386,
+      "predictions": 16,
+      "prediction_groups": 16,
+      "evaluated_candidates": 750
+     },
+     "country": {
+      "precision": 0.9230769230769231,
+      "recall": 0.07214428857715431,
+      "true_positives": 36,
+      "false_positives": 3,
+      "false_negatives": 463,
+      "predictions": 39,
+      "prediction_groups": 38,
+      "evaluated_candidates": 837
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 1,
+      "true_positives": 1,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "neighborhood": {
+      "predictions": 2,
+      "true_positives": 2,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "city": {
+      "predictions": 52,
+      "true_positives": 48,
+      "false_positives": 4,
+      "precision": 0.9230769230769231
+     },
+     "region": {
+      "predictions": 7,
+      "true_positives": 4,
+      "false_positives": 3,
+      "precision": 0.5714285714285714
+     },
+     "country": {
+      "predictions": 21,
+      "true_positives": 19,
+      "false_positives": 2,
+      "precision": 0.9047619047619048
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 9
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 85,
+    "false_positives": 13,
+    "true_negatives": 198,
+    "false_negatives": 193,
+    "mislocated_count": 7,
+    "precision": 0.8673469387755102,
+    "recall": 0.3057553956834532,
+    "f1": 0.45212765957446804,
+    "accuracy": 0.5871369294605809,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 51,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 202
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.07142857142857142,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 13,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 67
+     },
+     "city": {
+      "precision": 0.9016393442622951,
+      "recall": 0.17080745341614906,
+      "true_positives": 55,
+      "false_positives": 6,
+      "false_negatives": 267,
+      "predictions": 61,
+      "prediction_groups": 47,
+      "evaluated_candidates": 679
+     },
+     "region": {
+      "precision": 0.7647058823529411,
+      "recall": 0.03258145363408521,
+      "true_positives": 13,
+      "false_positives": 4,
+      "false_negatives": 386,
+      "predictions": 17,
+      "prediction_groups": 16,
+      "evaluated_candidates": 750
+     },
+     "country": {
+      "precision": 0.8769230769230769,
+      "recall": 0.11422845691382766,
+      "true_positives": 57,
+      "false_positives": 8,
+      "false_negatives": 442,
+      "predictions": 65,
+      "prediction_groups": 55,
+      "evaluated_candidates": 837
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "neighborhood": {
+      "predictions": 1,
+      "true_positives": 1,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "city": {
+      "predictions": 57,
+      "true_positives": 52,
+      "false_positives": 5,
+      "precision": 0.9122807017543859
+     },
+     "region": {
+      "predictions": 6,
+      "true_positives": 4,
+      "false_positives": 2,
+      "precision": 0.6666666666666666
+     },
+     "country": {
+      "predictions": 34,
+      "true_positives": 28,
+      "false_positives": 6,
+      "precision": 0.8235294117647058
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 10
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 92,
+    "false_positives": 6,
+    "true_negatives": 201,
+    "false_negatives": 186,
+    "mislocated_count": 3,
+    "precision": 0.9387755102040817,
+    "recall": 0.33093525179856115,
+    "f1": 0.4893617021276596,
+    "accuracy": 0.6078838174273858,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 1.0,
+      "recall": 0.058823529411764705,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 16,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 48
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.05555555555555555,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 17,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 49
+     },
+     "city": {
+      "precision": 0.9615384615384616,
+      "recall": 0.15527950310559005,
+      "true_positives": 50,
+      "false_positives": 2,
+      "false_negatives": 272,
+      "predictions": 52,
+      "prediction_groups": 39,
+      "evaluated_candidates": 679
+     },
+     "region": {
+      "precision": 1.0,
+      "recall": 0.017543859649122806,
+      "true_positives": 7,
+      "false_positives": 0,
+      "false_negatives": 392,
+      "predictions": 7,
+      "prediction_groups": 7,
+      "evaluated_candidates": 750
+     },
+     "country": {
+      "precision": 0.9315068493150684,
+      "recall": 0.13627254509018036,
+      "true_positives": 68,
+      "false_positives": 5,
+      "false_negatives": 431,
+      "predictions": 73,
+      "prediction_groups": 60,
+      "evaluated_candidates": 837
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 1,
+      "true_positives": 1,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "neighborhood": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "city": {
+      "predictions": 50,
+      "true_positives": 49,
+      "false_positives": 1,
+      "precision": 0.98
+     },
+     "region": {
+      "predictions": 3,
+      "true_positives": 3,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "country": {
+      "predictions": 44,
+      "true_positives": 39,
+      "false_positives": 5,
+      "precision": 0.8863636363636364
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 11
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 101,
+    "false_positives": 10,
+    "true_negatives": 199,
+    "false_negatives": 177,
+    "mislocated_count": 5,
+    "precision": 0.9099099099099099,
+    "recall": 0.36330935251798563,
+    "f1": 0.519280205655527,
+    "accuracy": 0.6224066390041494,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 20,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 53
+     },
+     "neighborhood": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 21,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 54
+     },
+     "city": {
+      "precision": 0.9661016949152542,
+      "recall": 0.17701863354037267,
+      "true_positives": 57,
+      "false_positives": 2,
+      "false_negatives": 265,
+      "predictions": 59,
+      "prediction_groups": 46,
+      "evaluated_candidates": 679
+     },
+     "region": {
+      "precision": 0.6666666666666666,
+      "recall": 0.020050125313283207,
+      "true_positives": 8,
+      "false_positives": 4,
+      "false_negatives": 391,
+      "predictions": 12,
+      "prediction_groups": 11,
+      "evaluated_candidates": 750
+     },
+     "country": {
+      "precision": 0.9166666666666666,
+      "recall": 0.15430861723446893,
+      "true_positives": 77,
+      "false_positives": 7,
+      "false_negatives": 422,
+      "predictions": 84,
+      "prediction_groups": 71,
+      "evaluated_candidates": 837
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "neighborhood": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "city": {
+      "predictions": 59,
+      "true_positives": 57,
+      "false_positives": 2,
+      "precision": 0.9661016949152542
+     },
+     "region": {
+      "predictions": 6,
+      "true_positives": 3,
+      "false_positives": 3,
+      "precision": 0.5
+     },
+     "country": {
+      "predictions": 46,
+      "true_positives": 41,
+      "false_positives": 5,
+      "precision": 0.8913043478260869
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 12
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 88,
+    "false_positives": 9,
+    "true_negatives": 198,
+    "false_negatives": 190,
+    "mislocated_count": 3,
+    "precision": 0.9072164948453608,
+    "recall": 0.31654676258992803,
+    "f1": 0.4693333333333333,
+    "accuracy": 0.5933609958506224,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 29,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 131
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.02857142857142857,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 34,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 135
+     },
+     "city": {
+      "precision": 0.9491525423728814,
+      "recall": 0.17391304347826086,
+      "true_positives": 56,
+      "false_positives": 3,
+      "false_negatives": 266,
+      "predictions": 59,
+      "prediction_groups": 45,
+      "evaluated_candidates": 679
+     },
+     "region": {
+      "precision": 0.8571428571428571,
+      "recall": 0.045112781954887216,
+      "true_positives": 18,
+      "false_positives": 3,
+      "false_negatives": 381,
+      "predictions": 21,
+      "prediction_groups": 16,
+      "evaluated_candidates": 750
+     },
+     "country": {
+      "precision": 0.9365079365079365,
+      "recall": 0.11823647294589178,
+      "true_positives": 59,
+      "false_positives": 4,
+      "false_negatives": 440,
+      "predictions": 63,
+      "prediction_groups": 54,
+      "evaluated_candidates": 837
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "neighborhood": {
+      "predictions": 1,
+      "true_positives": 1,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "city": {
+      "predictions": 58,
+      "true_positives": 55,
+      "false_positives": 3,
+      "precision": 0.9482758620689655
+     },
+     "region": {
+      "predictions": 8,
+      "true_positives": 6,
+      "false_positives": 2,
+      "precision": 0.75
+     },
+     "country": {
+      "predictions": 30,
+      "true_positives": 26,
+      "false_positives": 4,
+      "precision": 0.8666666666666667
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 13
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 90,
+    "false_positives": 16,
+    "true_negatives": 197,
+    "false_negatives": 188,
+    "mislocated_count": 9,
+    "precision": 0.8490566037735849,
+    "recall": 0.3237410071942446,
+    "f1": 0.46875,
+    "accuracy": 0.5954356846473029,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 1.0,
+      "recall": 0.06666666666666667,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 14,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 57
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.05555555555555555,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 17,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 58
+     },
+     "city": {
+      "precision": 0.8909090909090909,
+      "recall": 0.15217391304347827,
+      "true_positives": 49,
+      "false_positives": 6,
+      "false_negatives": 273,
+      "predictions": 55,
+      "prediction_groups": 43,
+      "evaluated_candidates": 679
+     },
+     "region": {
+      "precision": 0.6923076923076923,
+      "recall": 0.045112781954887216,
+      "true_positives": 18,
+      "false_positives": 8,
+      "false_negatives": 381,
+      "predictions": 26,
+      "prediction_groups": 23,
+      "evaluated_candidates": 750
+     },
+     "country": {
+      "precision": 0.9178082191780822,
+      "recall": 0.1342685370741483,
+      "true_positives": 67,
+      "false_positives": 6,
+      "false_negatives": 432,
+      "predictions": 73,
+      "prediction_groups": 63,
+      "evaluated_candidates": 837
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 1,
+      "true_positives": 1,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "neighborhood": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "city": {
+      "predictions": 54,
+      "true_positives": 48,
+      "false_positives": 6,
+      "precision": 0.8888888888888888
+     },
+     "region": {
+      "predictions": 12,
+      "true_positives": 7,
+      "false_positives": 5,
+      "precision": 0.5833333333333334
+     },
+     "country": {
+      "predictions": 39,
+      "true_positives": 34,
+      "false_positives": 5,
+      "precision": 0.8717948717948718
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 14
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 90,
+    "false_positives": 7,
+    "true_negatives": 199,
+    "false_negatives": 188,
+    "mislocated_count": 2,
+    "precision": 0.9278350515463918,
+    "recall": 0.3237410071942446,
+    "f1": 0.48,
+    "accuracy": 0.5995850622406639,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 25,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 87
+     },
+     "neighborhood": {
+      "precision": null,
+      "recall": null,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 0
+     },
+     "city": {
+      "precision": 0.9482758620689655,
+      "recall": 0.17080745341614906,
+      "true_positives": 55,
+      "false_positives": 3,
+      "false_negatives": 267,
+      "predictions": 58,
+      "prediction_groups": 46,
+      "evaluated_candidates": 679
+     },
+     "region": {
+      "precision": 1.0,
+      "recall": 0.021806853582554516,
+      "true_positives": 7,
+      "false_positives": 0,
+      "false_negatives": 314,
+      "predictions": 7,
+      "prediction_groups": 6,
+      "evaluated_candidates": 605
+     },
+     "country": {
+      "precision": 0.9152542372881356,
+      "recall": 0.10821643286573146,
+      "true_positives": 54,
+      "false_positives": 5,
+      "false_negatives": 445,
+      "predictions": 59,
+      "prediction_groups": 53,
+      "evaluated_candidates": 837
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "neighborhood": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "city": {
+      "predictions": 58,
+      "true_positives": 55,
+      "false_positives": 3,
+      "precision": 0.9482758620689655
+     },
+     "region": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "country": {
+      "predictions": 39,
+      "true_positives": 35,
+      "false_positives": 4,
+      "precision": 0.8974358974358975
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 15
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 86,
+    "false_positives": 12,
+    "true_negatives": 198,
+    "false_negatives": 192,
+    "mislocated_count": 6,
+    "precision": 0.8775510204081632,
+    "recall": 0.30935251798561153,
+    "f1": 0.45744680851063835,
+    "accuracy": 0.5892116182572614,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 17,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 54
+     },
+     "neighborhood": {
+      "precision": null,
+      "recall": null,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 0
+     },
+     "city": {
+      "precision": 0.9318181818181818,
+      "recall": 0.12732919254658384,
+      "true_positives": 41,
+      "false_positives": 3,
+      "false_negatives": 281,
+      "predictions": 44,
+      "prediction_groups": 37,
+      "evaluated_candidates": 679
+     },
+     "region": {
+      "precision": 0.6842105263157895,
+      "recall": 0.03258145363408521,
+      "true_positives": 13,
+      "false_positives": 6,
+      "false_negatives": 386,
+      "predictions": 19,
+      "prediction_groups": 17,
+      "evaluated_candidates": 750
+     },
+     "country": {
+      "precision": 0.9230769230769231,
+      "recall": 0.14428857715430862,
+      "true_positives": 72,
+      "false_positives": 6,
+      "false_negatives": 427,
+      "predictions": 78,
+      "prediction_groups": 66,
+      "evaluated_candidates": 837
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "neighborhood": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "city": {
+      "predictions": 44,
+      "true_positives": 41,
+      "false_positives": 3,
+      "precision": 0.9318181818181818
+     },
+     "region": {
+      "predictions": 11,
+      "true_positives": 7,
+      "false_positives": 4,
+      "precision": 0.6363636363636364
+     },
+     "country": {
+      "predictions": 43,
+      "true_positives": 38,
+      "false_positives": 5,
+      "precision": 0.8837209302325582
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 16
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 104,
+    "false_positives": 15,
+    "true_negatives": 196,
+    "false_negatives": 174,
+    "mislocated_count": 7,
+    "precision": 0.8739495798319328,
+    "recall": 0.37410071942446044,
+    "f1": 0.5239294710327456,
+    "accuracy": 0.6224066390041494,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 1.0,
+      "recall": 0.02702702702702703,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 36,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 143
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.037037037037037035,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 26,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 79
+     },
+     "city": {
+      "precision": 0.9137931034482759,
+      "recall": 0.16459627329192547,
+      "true_positives": 53,
+      "false_positives": 5,
+      "false_negatives": 269,
+      "predictions": 58,
+      "prediction_groups": 43,
+      "evaluated_candidates": 679
+     },
+     "region": {
+      "precision": 0.8,
+      "recall": 0.020050125313283207,
+      "true_positives": 8,
+      "false_positives": 2,
+      "false_negatives": 391,
+      "predictions": 10,
+      "prediction_groups": 10,
+      "evaluated_candidates": 750
+     },
+     "country": {
+      "precision": 0.8695652173913043,
+      "recall": 0.16032064128256512,
+      "true_positives": 80,
+      "false_positives": 12,
+      "false_negatives": 419,
+      "predictions": 92,
+      "prediction_groups": 77,
+      "evaluated_candidates": 837
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 1,
+      "true_positives": 1,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "neighborhood": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "city": {
+      "predictions": 55,
+      "true_positives": 51,
+      "false_positives": 4,
+      "precision": 0.9272727272727272
+     },
+     "region": {
+      "predictions": 5,
+      "true_positives": 3,
+      "false_positives": 2,
+      "precision": 0.6
+     },
+     "country": {
+      "predictions": 58,
+      "true_positives": 49,
+      "false_positives": 9,
+      "precision": 0.8448275862068966
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 17
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 86,
+    "false_positives": 9,
+    "true_negatives": 199,
+    "false_negatives": 192,
+    "mislocated_count": 4,
+    "precision": 0.9052631578947369,
+    "recall": 0.30935251798561153,
+    "f1": 0.4611260053619303,
+    "accuracy": 0.5912863070539419,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 41,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 139
+     },
+     "neighborhood": {
+      "precision": 0.7777777777777778,
+      "recall": 0.1076923076923077,
+      "true_positives": 7,
+      "false_positives": 2,
+      "false_negatives": 58,
+      "predictions": 9,
+      "prediction_groups": 8,
+      "evaluated_candidates": 229
+     },
+     "city": {
+      "precision": 0.9259259259259259,
+      "recall": 0.15527950310559005,
+      "true_positives": 50,
+      "false_positives": 4,
+      "false_negatives": 272,
+      "predictions": 54,
+      "prediction_groups": 35,
+      "evaluated_candidates": 679
+     },
+     "region": {
+      "precision": 0.8181818181818182,
+      "recall": 0.022556390977443608,
+      "true_positives": 9,
+      "false_positives": 2,
+      "false_negatives": 390,
+      "predictions": 11,
+      "prediction_groups": 9,
+      "evaluated_candidates": 750
+     },
+     "country": {
+      "precision": 0.9090909090909091,
+      "recall": 0.12024048096192384,
+      "true_positives": 60,
+      "false_positives": 6,
+      "false_negatives": 439,
+      "predictions": 66,
+      "prediction_groups": 57,
+      "evaluated_candidates": 837
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "neighborhood": {
+      "predictions": 8,
+      "true_positives": 6,
+      "false_positives": 2,
+      "precision": 0.75
+     },
+     "city": {
+      "predictions": 41,
+      "true_positives": 40,
+      "false_positives": 1,
+      "precision": 0.975609756097561
+     },
+     "region": {
+      "predictions": 4,
+      "true_positives": 3,
+      "false_positives": 1,
+      "precision": 0.75
+     },
+     "country": {
+      "predictions": 42,
+      "true_positives": 37,
+      "false_positives": 5,
+      "precision": 0.8809523809523809
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 18
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 87,
+    "false_positives": 8,
+    "true_negatives": 199,
+    "false_negatives": 191,
+    "mislocated_count": 3,
+    "precision": 0.9157894736842105,
+    "recall": 0.3129496402877698,
+    "f1": 0.46648793565683644,
+    "accuracy": 0.5933609958506224,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": null,
+      "recall": null,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 0
+     },
+     "neighborhood": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 19,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 68
+     },
+     "city": {
+      "precision": 0.9230769230769231,
+      "recall": 0.14906832298136646,
+      "true_positives": 48,
+      "false_positives": 4,
+      "false_negatives": 274,
+      "predictions": 52,
+      "prediction_groups": 40,
+      "evaluated_candidates": 679
+     },
+     "region": {
+      "precision": 0.9,
+      "recall": 0.022556390977443608,
+      "true_positives": 9,
+      "false_positives": 1,
+      "false_negatives": 390,
+      "predictions": 10,
+      "prediction_groups": 10,
+      "evaluated_candidates": 750
+     },
+     "country": {
+      "precision": 0.95,
+      "recall": 0.11422845691382766,
+      "true_positives": 57,
+      "false_positives": 3,
+      "false_negatives": 442,
+      "predictions": 60,
+      "prediction_groups": 54,
+      "evaluated_candidates": 837
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "neighborhood": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "city": {
+      "predictions": 52,
+      "true_positives": 48,
+      "false_positives": 4,
+      "precision": 0.9230769230769231
+     },
+     "region": {
+      "predictions": 4,
+      "true_positives": 3,
+      "false_positives": 1,
+      "precision": 0.75
+     },
+     "country": {
+      "predictions": 39,
+      "true_positives": 36,
+      "false_positives": 3,
+      "precision": 0.9230769230769231
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 19
+   }
+  ]
+ },
+ "v16-fix": {
+  "table": "results/feature_table_v16_fix.pkl",
+  "options": {
+   "n_splits": 5,
+   "regularization_values": [
+    0.1,
+    1.0,
+    10.0
+   ],
+   "minimum_recall": 0.5,
+   "minimum_positive_groups": 5,
+   "minimum_prediction_groups": 5,
+   "minimum_predictions": 5,
+   "threshold_margin": 0.05,
+   "prediction_model": "fold_average",
+   "inner_repeats": 5,
+   "pooled_levels": true,
+   "extra_feature_columns": [
+    "llm_depicts_place",
+    "llm_role_depicted",
+    "llm_role_origin",
+    "llm_role_mentioned",
+    "llm_in_depicted_place",
+    "llm_verified_place"
+   ],
+   "extra_feature_levels": [
+    "exact_place",
+    "neighborhood",
+    "city"
+   ]
+  },
+  "summary": {
+   "deployed": [
+    "city",
+    "country"
+   ],
+   "published_tp": 1627,
+   "published_fp": 152
+  },
+  "runs": [
+   {
+    "fold_count": 5,
+    "true_positives": 76,
+    "false_positives": 10,
+    "true_negatives": 198,
+    "false_negatives": 202,
+    "mislocated_count": 4,
+    "precision": 0.8837209302325582,
+    "recall": 0.2733812949640288,
+    "f1": 0.4175824175824176,
+    "accuracy": 0.5684647302904564,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 1.0,
+      "recall": 0.03773584905660377,
+      "true_positives": 2,
+      "false_positives": 0,
+      "false_negatives": 51,
+      "predictions": 2,
+      "prediction_groups": 2,
+      "evaluated_candidates": 165
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.03260869565217391,
+      "true_positives": 3,
+      "false_positives": 0,
+      "false_negatives": 89,
+      "predictions": 3,
+      "prediction_groups": 3,
+      "evaluated_candidates": 265
+     },
+     "city": {
+      "precision": 0.9344262295081968,
+      "recall": 0.18210862619808307,
+      "true_positives": 57,
+      "false_positives": 4,
+      "false_negatives": 256,
+      "predictions": 61,
+      "prediction_groups": 47,
+      "evaluated_candidates": 658
+     },
+     "region": {
+      "precision": 0.75,
+      "recall": 0.020905923344947737,
+      "true_positives": 6,
+      "false_positives": 2,
+      "false_negatives": 281,
+      "predictions": 8,
+      "prediction_groups": 8,
+      "evaluated_candidates": 556
+     },
+     "country": {
+      "precision": 0.8571428571428571,
+      "recall": 0.07484407484407485,
+      "true_positives": 36,
+      "false_positives": 6,
+      "false_negatives": 445,
+      "predictions": 42,
+      "prediction_groups": 38,
+      "evaluated_candidates": 815
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 2,
+      "true_positives": 2,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "neighborhood": {
+      "predictions": 2,
+      "true_positives": 2,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "city": {
+      "predictions": 56,
+      "true_positives": 52,
+      "false_positives": 4,
+      "precision": 0.9285714285714286
+     },
+     "region": {
+      "predictions": 3,
+      "true_positives": 1,
+      "false_positives": 2,
+      "precision": 0.3333333333333333
+     },
+     "country": {
+      "predictions": 23,
+      "true_positives": 19,
+      "false_positives": 4,
+      "precision": 0.8260869565217391
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 0
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 83,
+    "false_positives": 10,
+    "true_negatives": 198,
+    "false_negatives": 195,
+    "mislocated_count": 4,
+    "precision": 0.8924731182795699,
+    "recall": 0.29856115107913667,
+    "f1": 0.44743935309973043,
+    "accuracy": 0.58298755186722,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 0.75,
+      "recall": 0.04477611940298507,
+      "true_positives": 3,
+      "false_positives": 1,
+      "false_negatives": 64,
+      "predictions": 4,
+      "prediction_groups": 4,
+      "evaluated_candidates": 251
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.05063291139240506,
+      "true_positives": 4,
+      "false_positives": 0,
+      "false_negatives": 75,
+      "predictions": 4,
+      "prediction_groups": 4,
+      "evaluated_candidates": 265
+     },
+     "city": {
+      "precision": 0.9473684210526315,
+      "recall": 0.17252396166134185,
+      "true_positives": 54,
+      "false_positives": 3,
+      "false_negatives": 259,
+      "predictions": 57,
+      "prediction_groups": 47,
+      "evaluated_candidates": 658
+     },
+     "region": {
+      "precision": 0.7692307692307693,
+      "recall": 0.02577319587628866,
+      "true_positives": 10,
+      "false_positives": 3,
+      "false_negatives": 378,
+      "predictions": 13,
+      "prediction_groups": 13,
+      "evaluated_candidates": 728
+     },
+     "country": {
+      "precision": 0.9245283018867925,
+      "recall": 0.12098765432098765,
+      "true_positives": 49,
+      "false_positives": 4,
+      "false_negatives": 356,
+      "predictions": 53,
+      "prediction_groups": 45,
+      "evaluated_candidates": 666
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 4,
+      "true_positives": 3,
+      "false_positives": 1,
+      "precision": 0.75
+     },
+     "neighborhood": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "city": {
+      "predictions": 53,
+      "true_positives": 50,
+      "false_positives": 3,
+      "precision": 0.9433962264150944
+     },
+     "region": {
+      "predictions": 5,
+      "true_positives": 3,
+      "false_positives": 2,
+      "precision": 0.6
+     },
+     "country": {
+      "predictions": 31,
+      "true_positives": 27,
+      "false_positives": 4,
+      "precision": 0.8709677419354839
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 1
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 101,
+    "false_positives": 15,
+    "true_negatives": 197,
+    "false_negatives": 177,
+    "mislocated_count": 8,
+    "precision": 0.8706896551724138,
+    "recall": 0.36330935251798563,
+    "f1": 0.5126903553299492,
+    "accuracy": 0.6182572614107884,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 0.5,
+      "recall": 0.02531645569620253,
+      "true_positives": 2,
+      "false_positives": 2,
+      "false_negatives": 77,
+      "predictions": 4,
+      "prediction_groups": 4,
+      "evaluated_candidates": 243
+     },
+     "neighborhood": {
+      "precision": 0.7777777777777778,
+      "recall": 0.07777777777777778,
+      "true_positives": 7,
+      "false_positives": 2,
+      "false_negatives": 83,
+      "predictions": 9,
+      "prediction_groups": 8,
+      "evaluated_candidates": 253
+     },
+     "city": {
+      "precision": 0.9117647058823529,
+      "recall": 0.19808306709265175,
+      "true_positives": 62,
+      "false_positives": 6,
+      "false_negatives": 251,
+      "predictions": 68,
+      "prediction_groups": 52,
+      "evaluated_candidates": 658
+     },
+     "region": {
+      "precision": 0.72,
+      "recall": 0.04639175257731959,
+      "true_positives": 18,
+      "false_positives": 7,
+      "false_negatives": 370,
+      "predictions": 25,
+      "prediction_groups": 20,
+      "evaluated_candidates": 728
+     },
+     "country": {
+      "precision": 0.9069767441860465,
+      "recall": 0.16216216216216217,
+      "true_positives": 78,
+      "false_positives": 8,
+      "false_negatives": 403,
+      "predictions": 86,
+      "prediction_groups": 71,
+      "evaluated_candidates": 815
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 4,
+      "true_positives": 2,
+      "false_positives": 2,
+      "precision": 0.5
+     },
+     "neighborhood": {
+      "predictions": 7,
+      "true_positives": 6,
+      "false_positives": 1,
+      "precision": 0.8571428571428571
+     },
+     "city": {
+      "predictions": 56,
+      "true_positives": 52,
+      "false_positives": 4,
+      "precision": 0.9285714285714286
+     },
+     "region": {
+      "predictions": 10,
+      "true_positives": 7,
+      "false_positives": 3,
+      "precision": 0.7
+     },
+     "country": {
+      "predictions": 39,
+      "true_positives": 34,
+      "false_positives": 5,
+      "precision": 0.8717948717948718
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 2
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 87,
+    "false_positives": 12,
+    "true_negatives": 198,
+    "false_negatives": 191,
+    "mislocated_count": 6,
+    "precision": 0.8787878787878788,
+    "recall": 0.3129496402877698,
+    "f1": 0.46153846153846156,
+    "accuracy": 0.5912863070539419,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 1.0,
+      "recall": 0.05128205128205128,
+      "true_positives": 4,
+      "false_positives": 0,
+      "false_negatives": 74,
+      "predictions": 4,
+      "prediction_groups": 4,
+      "evaluated_candidates": 265
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.022988505747126436,
+      "true_positives": 2,
+      "false_positives": 0,
+      "false_negatives": 85,
+      "predictions": 2,
+      "prediction_groups": 2,
+      "evaluated_candidates": 276
+     },
+     "city": {
+      "precision": 0.967741935483871,
+      "recall": 0.19169329073482427,
+      "true_positives": 60,
+      "false_positives": 2,
+      "false_negatives": 253,
+      "predictions": 62,
+      "prediction_groups": 47,
+      "evaluated_candidates": 658
+     },
+     "region": {
+      "precision": 0.7727272727272727,
+      "recall": 0.04381443298969072,
+      "true_positives": 17,
+      "false_positives": 5,
+      "false_negatives": 371,
+      "predictions": 22,
+      "prediction_groups": 17,
+      "evaluated_candidates": 728
+     },
+     "country": {
+      "precision": 0.847457627118644,
+      "recall": 0.10395010395010396,
+      "true_positives": 50,
+      "false_positives": 9,
+      "false_negatives": 431,
+      "predictions": 59,
+      "prediction_groups": 50,
+      "evaluated_candidates": 815
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 4,
+      "true_positives": 4,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "neighborhood": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "city": {
+      "predictions": 58,
+      "true_positives": 56,
+      "false_positives": 2,
+      "precision": 0.9655172413793104
+     },
+     "region": {
+      "predictions": 9,
+      "true_positives": 5,
+      "false_positives": 4,
+      "precision": 0.5555555555555556
+     },
+     "country": {
+      "predictions": 28,
+      "true_positives": 22,
+      "false_positives": 6,
+      "precision": 0.7857142857142857
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 3
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 87,
+    "false_positives": 12,
+    "true_negatives": 198,
+    "false_negatives": 191,
+    "mislocated_count": 6,
+    "precision": 0.8787878787878788,
+    "recall": 0.3129496402877698,
+    "f1": 0.46153846153846156,
+    "accuracy": 0.5912863070539419,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 1.0,
+      "recall": 0.017857142857142856,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 55,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 184
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.03333333333333333,
+      "true_positives": 3,
+      "false_positives": 0,
+      "false_negatives": 87,
+      "predictions": 3,
+      "prediction_groups": 3,
+      "evaluated_candidates": 266
+     },
+     "city": {
+      "precision": 0.9393939393939394,
+      "recall": 0.19808306709265175,
+      "true_positives": 62,
+      "false_positives": 4,
+      "false_negatives": 251,
+      "predictions": 66,
+      "prediction_groups": 53,
+      "evaluated_candidates": 658
+     },
+     "region": {
+      "precision": 0.8181818181818182,
+      "recall": 0.028938906752411574,
+      "true_positives": 9,
+      "false_positives": 2,
+      "false_negatives": 302,
+      "predictions": 11,
+      "prediction_groups": 10,
+      "evaluated_candidates": 575
+     },
+     "country": {
+      "precision": 0.8983050847457628,
+      "recall": 0.1101871101871102,
+      "true_positives": 53,
+      "false_positives": 6,
+      "false_negatives": 428,
+      "predictions": 59,
+      "prediction_groups": 52,
+      "evaluated_candidates": 815
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 1,
+      "true_positives": 1,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "neighborhood": {
+      "predictions": 3,
+      "true_positives": 3,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "city": {
+      "predictions": 59,
+      "true_positives": 55,
+      "false_positives": 4,
+      "precision": 0.9322033898305084
+     },
+     "region": {
+      "predictions": 4,
+      "true_positives": 2,
+      "false_positives": 2,
+      "precision": 0.5
+     },
+     "country": {
+      "predictions": 32,
+      "true_positives": 26,
+      "false_positives": 6,
+      "precision": 0.8125
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 4
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 99,
+    "false_positives": 14,
+    "true_negatives": 198,
+    "false_negatives": 179,
+    "mislocated_count": 8,
+    "precision": 0.8761061946902655,
+    "recall": 0.35611510791366907,
+    "f1": 0.5063938618925832,
+    "accuracy": 0.6161825726141079,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 1.0,
+      "recall": 0.031746031746031744,
+      "true_positives": 2,
+      "false_positives": 0,
+      "false_negatives": 61,
+      "predictions": 2,
+      "prediction_groups": 2,
+      "evaluated_candidates": 212
+     },
+     "neighborhood": {
+      "precision": 0.7,
+      "recall": 0.0945945945945946,
+      "true_positives": 7,
+      "false_positives": 3,
+      "false_negatives": 67,
+      "predictions": 10,
+      "prediction_groups": 9,
+      "evaluated_candidates": 222
+     },
+     "city": {
+      "precision": 0.9552238805970149,
+      "recall": 0.20447284345047922,
+      "true_positives": 64,
+      "false_positives": 3,
+      "false_negatives": 249,
+      "predictions": 67,
+      "prediction_groups": 53,
+      "evaluated_candidates": 658
+     },
+     "region": {
+      "precision": 0.7142857142857143,
+      "recall": 0.03865979381443299,
+      "true_positives": 15,
+      "false_positives": 6,
+      "false_negatives": 373,
+      "predictions": 21,
+      "prediction_groups": 19,
+      "evaluated_candidates": 728
+     },
+     "country": {
+      "precision": 0.8888888888888888,
+      "recall": 0.13305613305613306,
+      "true_positives": 64,
+      "false_positives": 8,
+      "false_negatives": 417,
+      "predictions": 72,
+      "prediction_groups": 63,
+      "evaluated_candidates": 815
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 2,
+      "true_positives": 2,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "neighborhood": {
+      "predictions": 9,
+      "true_positives": 6,
+      "false_positives": 3,
+      "precision": 0.6666666666666666
+     },
+     "city": {
+      "predictions": 55,
+      "true_positives": 53,
+      "false_positives": 2,
+      "precision": 0.9636363636363636
+     },
+     "region": {
+      "predictions": 9,
+      "true_positives": 4,
+      "false_positives": 5,
+      "precision": 0.4444444444444444
+     },
+     "country": {
+      "predictions": 38,
+      "true_positives": 34,
+      "false_positives": 4,
+      "precision": 0.8947368421052632
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 5
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 94,
+    "false_positives": 12,
+    "true_negatives": 198,
+    "false_negatives": 184,
+    "mislocated_count": 6,
+    "precision": 0.8867924528301887,
+    "recall": 0.3381294964028777,
+    "f1": 0.4895833333333333,
+    "accuracy": 0.6058091286307054,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 1.0,
+      "recall": 0.09615384615384616,
+      "true_positives": 5,
+      "false_positives": 0,
+      "false_negatives": 47,
+      "predictions": 5,
+      "prediction_groups": 4,
+      "evaluated_candidates": 189
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.075,
+      "true_positives": 3,
+      "false_positives": 0,
+      "false_negatives": 37,
+      "predictions": 3,
+      "prediction_groups": 2,
+      "evaluated_candidates": 135
+     },
+     "city": {
+      "precision": 0.9661016949152542,
+      "recall": 0.18210862619808307,
+      "true_positives": 57,
+      "false_positives": 2,
+      "false_negatives": 256,
+      "predictions": 59,
+      "prediction_groups": 47,
+      "evaluated_candidates": 658
+     },
+     "region": {
+      "precision": 0.6875,
+      "recall": 0.03571428571428571,
+      "true_positives": 11,
+      "false_positives": 5,
+      "false_negatives": 297,
+      "predictions": 16,
+      "prediction_groups": 15,
+      "evaluated_candidates": 597
+     },
+     "country": {
+      "precision": 0.8933333333333333,
+      "recall": 0.1392931392931393,
+      "true_positives": 67,
+      "false_positives": 8,
+      "false_negatives": 414,
+      "predictions": 75,
+      "prediction_groups": 65,
+      "evaluated_candidates": 815
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 5,
+      "true_positives": 5,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "neighborhood": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "city": {
+      "predictions": 54,
+      "true_positives": 52,
+      "false_positives": 2,
+      "precision": 0.9629629629629629
+     },
+     "region": {
+      "predictions": 8,
+      "true_positives": 3,
+      "false_positives": 5,
+      "precision": 0.375
+     },
+     "country": {
+      "predictions": 39,
+      "true_positives": 34,
+      "false_positives": 5,
+      "precision": 0.8717948717948718
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 6
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 92,
+    "false_positives": 10,
+    "true_negatives": 199,
+    "false_negatives": 186,
+    "mislocated_count": 5,
+    "precision": 0.9019607843137255,
+    "recall": 0.33093525179856115,
+    "f1": 0.4842105263157894,
+    "accuracy": 0.6037344398340249,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 1.0,
+      "recall": 0.05714285714285714,
+      "true_positives": 2,
+      "false_positives": 0,
+      "false_negatives": 33,
+      "predictions": 2,
+      "prediction_groups": 2,
+      "evaluated_candidates": 124
+     },
+     "neighborhood": {
+      "precision": 0.9047619047619048,
+      "recall": 0.2289156626506024,
+      "true_positives": 19,
+      "false_positives": 2,
+      "false_negatives": 64,
+      "predictions": 21,
+      "prediction_groups": 17,
+      "evaluated_candidates": 266
+     },
+     "city": {
+      "precision": 0.9104477611940298,
+      "recall": 0.19488817891373802,
+      "true_positives": 61,
+      "false_positives": 6,
+      "false_negatives": 252,
+      "predictions": 67,
+      "prediction_groups": 51,
+      "evaluated_candidates": 658
+     },
+     "region": {
+      "precision": 0.7272727272727273,
+      "recall": 0.020618556701030927,
+      "true_positives": 8,
+      "false_positives": 3,
+      "false_negatives": 380,
+      "predictions": 11,
+      "prediction_groups": 11,
+      "evaluated_candidates": 728
+     },
+     "country": {
+      "precision": 0.9444444444444444,
+      "recall": 0.10602910602910603,
+      "true_positives": 51,
+      "false_positives": 3,
+      "false_negatives": 430,
+      "predictions": 54,
+      "prediction_groups": 47,
+      "evaluated_candidates": 815
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 2,
+      "true_positives": 2,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "neighborhood": {
+      "predictions": 19,
+      "true_positives": 17,
+      "false_positives": 2,
+      "precision": 0.8947368421052632
+     },
+     "city": {
+      "predictions": 43,
+      "true_positives": 40,
+      "false_positives": 3,
+      "precision": 0.9302325581395349
+     },
+     "region": {
+      "predictions": 6,
+      "true_positives": 3,
+      "false_positives": 3,
+      "precision": 0.5
+     },
+     "country": {
+      "predictions": 32,
+      "true_positives": 30,
+      "false_positives": 2,
+      "precision": 0.9375
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 7
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 103,
+    "false_positives": 7,
+    "true_negatives": 201,
+    "false_negatives": 175,
+    "mislocated_count": 4,
+    "precision": 0.9363636363636364,
+    "recall": 0.37050359712230213,
+    "f1": 0.5309278350515464,
+    "accuracy": 0.6307053941908713,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 0.8,
+      "recall": 0.07547169811320754,
+      "true_positives": 4,
+      "false_positives": 1,
+      "false_negatives": 49,
+      "predictions": 5,
+      "prediction_groups": 4,
+      "evaluated_candidates": 183
+     },
+     "neighborhood": {
+      "precision": 0.9090909090909091,
+      "recall": 0.15873015873015872,
+      "true_positives": 10,
+      "false_positives": 1,
+      "false_negatives": 53,
+      "predictions": 11,
+      "prediction_groups": 10,
+      "evaluated_candidates": 188
+     },
+     "city": {
+      "precision": 0.9841269841269841,
+      "recall": 0.19808306709265175,
+      "true_positives": 62,
+      "false_positives": 1,
+      "false_negatives": 251,
+      "predictions": 63,
+      "prediction_groups": 49,
+      "evaluated_candidates": 658
+     },
+     "region": {
+      "precision": 0.8,
+      "recall": 0.041237113402061855,
+      "true_positives": 16,
+      "false_positives": 4,
+      "false_negatives": 372,
+      "predictions": 20,
+      "prediction_groups": 17,
+      "evaluated_candidates": 728
+     },
+     "country": {
+      "precision": 0.9571428571428572,
+      "recall": 0.1392931392931393,
+      "true_positives": 67,
+      "false_positives": 3,
+      "false_negatives": 414,
+      "predictions": 70,
+      "prediction_groups": 60,
+      "evaluated_candidates": 815
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 5,
+      "true_positives": 4,
+      "false_positives": 1,
+      "precision": 0.8
+     },
+     "neighborhood": {
+      "predictions": 6,
+      "true_positives": 5,
+      "false_positives": 1,
+      "precision": 0.8333333333333334
+     },
+     "city": {
+      "predictions": 51,
+      "true_positives": 51,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "region": {
+      "predictions": 10,
+      "true_positives": 7,
+      "false_positives": 3,
+      "precision": 0.7
+     },
+     "country": {
+      "predictions": 38,
+      "true_positives": 36,
+      "false_positives": 2,
+      "precision": 0.9473684210526315
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 8
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 92,
+    "false_positives": 7,
+    "true_negatives": 200,
+    "false_negatives": 186,
+    "mislocated_count": 3,
+    "precision": 0.9292929292929293,
+    "recall": 0.33093525179856115,
+    "f1": 0.4880636604774536,
+    "accuracy": 0.6058091286307054,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 1.0,
+      "recall": 0.021739130434782608,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 45,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 185
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.037037037037037035,
+      "true_positives": 3,
+      "false_positives": 0,
+      "false_negatives": 78,
+      "predictions": 3,
+      "prediction_groups": 3,
+      "evaluated_candidates": 260
+     },
+     "city": {
+      "precision": 0.9516129032258065,
+      "recall": 0.18849840255591055,
+      "true_positives": 59,
+      "false_positives": 3,
+      "false_negatives": 254,
+      "predictions": 62,
+      "prediction_groups": 48,
+      "evaluated_candidates": 658
+     },
+     "region": {
+      "precision": 0.8333333333333334,
+      "recall": 0.03278688524590164,
+      "true_positives": 10,
+      "false_positives": 2,
+      "false_negatives": 295,
+      "predictions": 12,
+      "prediction_groups": 12,
+      "evaluated_candidates": 581
+     },
+     "country": {
+      "precision": 0.9298245614035088,
+      "recall": 0.1101871101871102,
+      "true_positives": 53,
+      "false_positives": 4,
+      "false_negatives": 428,
+      "predictions": 57,
+      "prediction_groups": 50,
+      "evaluated_candidates": 815
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 1,
+      "true_positives": 1,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "neighborhood": {
+      "predictions": 3,
+      "true_positives": 3,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "city": {
+      "predictions": 57,
+      "true_positives": 55,
+      "false_positives": 2,
+      "precision": 0.9649122807017544
+     },
+     "region": {
+      "predictions": 7,
+      "true_positives": 5,
+      "false_positives": 2,
+      "precision": 0.7142857142857143
+     },
+     "country": {
+      "predictions": 31,
+      "true_positives": 28,
+      "false_positives": 3,
+      "precision": 0.9032258064516129
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 9
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 97,
+    "false_positives": 11,
+    "true_negatives": 198,
+    "false_negatives": 181,
+    "mislocated_count": 5,
+    "precision": 0.8981481481481481,
+    "recall": 0.3489208633093525,
+    "f1": 0.5025906735751295,
+    "accuracy": 0.6120331950207469,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 1.0,
+      "recall": 0.0196078431372549,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 50,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 196
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.025,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 39,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 136
+     },
+     "city": {
+      "precision": 0.9538461538461539,
+      "recall": 0.19808306709265175,
+      "true_positives": 62,
+      "false_positives": 3,
+      "false_negatives": 251,
+      "predictions": 65,
+      "prediction_groups": 52,
+      "evaluated_candidates": 658
+     },
+     "region": {
+      "precision": 0.9090909090909091,
+      "recall": 0.02577319587628866,
+      "true_positives": 10,
+      "false_positives": 1,
+      "false_negatives": 378,
+      "predictions": 11,
+      "prediction_groups": 11,
+      "evaluated_candidates": 728
+     },
+     "country": {
+      "precision": 0.8840579710144928,
+      "recall": 0.12681912681912683,
+      "true_positives": 61,
+      "false_positives": 8,
+      "false_negatives": 420,
+      "predictions": 69,
+      "prediction_groups": 54,
+      "evaluated_candidates": 815
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 1,
+      "true_positives": 1,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "neighborhood": {
+      "predictions": 1,
+      "true_positives": 1,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "city": {
+      "predictions": 62,
+      "true_positives": 59,
+      "false_positives": 3,
+      "precision": 0.9516129032258065
+     },
+     "region": {
+      "predictions": 3,
+      "true_positives": 3,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "country": {
+      "predictions": 41,
+      "true_positives": 33,
+      "false_positives": 8,
+      "precision": 0.8048780487804879
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 10
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 93,
+    "false_positives": 13,
+    "true_negatives": 199,
+    "false_negatives": 185,
+    "mislocated_count": 8,
+    "precision": 0.8773584905660378,
+    "recall": 0.3345323741007194,
+    "f1": 0.48437499999999994,
+    "accuracy": 0.6058091286307054,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 1.0,
+      "recall": 0.02702702702702703,
+      "true_positives": 2,
+      "false_positives": 0,
+      "false_negatives": 72,
+      "predictions": 2,
+      "prediction_groups": 2,
+      "evaluated_candidates": 242
+     },
+     "neighborhood": {
+      "precision": 0.8421052631578947,
+      "recall": 0.1927710843373494,
+      "true_positives": 16,
+      "false_positives": 3,
+      "false_negatives": 67,
+      "predictions": 19,
+      "prediction_groups": 13,
+      "evaluated_candidates": 253
+     },
+     "city": {
+      "precision": 0.9117647058823529,
+      "recall": 0.19808306709265175,
+      "true_positives": 62,
+      "false_positives": 6,
+      "false_negatives": 251,
+      "predictions": 68,
+      "prediction_groups": 56,
+      "evaluated_candidates": 658
+     },
+     "region": {
+      "precision": 1.0,
+      "recall": 0.02702702702702703,
+      "true_positives": 8,
+      "false_positives": 0,
+      "false_negatives": 288,
+      "predictions": 8,
+      "prediction_groups": 8,
+      "evaluated_candidates": 568
+     },
+     "country": {
+      "precision": 0.9076923076923077,
+      "recall": 0.12266112266112267,
+      "true_positives": 59,
+      "false_positives": 6,
+      "false_negatives": 422,
+      "predictions": 65,
+      "prediction_groups": 55,
+      "evaluated_candidates": 815
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 2,
+      "true_positives": 2,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "neighborhood": {
+      "predictions": 19,
+      "true_positives": 16,
+      "false_positives": 3,
+      "precision": 0.8421052631578947
+     },
+     "city": {
+      "predictions": 47,
+      "true_positives": 43,
+      "false_positives": 4,
+      "precision": 0.9148936170212766
+     },
+     "region": {
+      "predictions": 3,
+      "true_positives": 3,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "country": {
+      "predictions": 35,
+      "true_positives": 29,
+      "false_positives": 6,
+      "precision": 0.8285714285714286
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 11
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 92,
+    "false_positives": 10,
+    "true_negatives": 199,
+    "false_negatives": 186,
+    "mislocated_count": 5,
+    "precision": 0.9019607843137255,
+    "recall": 0.33093525179856115,
+    "f1": 0.4842105263157894,
+    "accuracy": 0.6037344398340249,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 1.0,
+      "recall": 0.027777777777777776,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 35,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 115
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.023809523809523808,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 41,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 119
+     },
+     "city": {
+      "precision": 0.9482758620689655,
+      "recall": 0.1757188498402556,
+      "true_positives": 55,
+      "false_positives": 3,
+      "false_negatives": 258,
+      "predictions": 58,
+      "prediction_groups": 47,
+      "evaluated_candidates": 658
+     },
+     "region": {
+      "precision": 0.7692307692307693,
+      "recall": 0.030303030303030304,
+      "true_positives": 10,
+      "false_positives": 3,
+      "false_negatives": 320,
+      "predictions": 13,
+      "prediction_groups": 11,
+      "evaluated_candidates": 600
+     },
+     "country": {
+      "precision": 0.8947368421052632,
+      "recall": 0.14137214137214138,
+      "true_positives": 68,
+      "false_positives": 8,
+      "false_negatives": 413,
+      "predictions": 76,
+      "prediction_groups": 62,
+      "evaluated_candidates": 815
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 1,
+      "true_positives": 1,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "neighborhood": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "city": {
+      "predictions": 56,
+      "true_positives": 54,
+      "false_positives": 2,
+      "precision": 0.9642857142857143
+     },
+     "region": {
+      "predictions": 5,
+      "true_positives": 3,
+      "false_positives": 2,
+      "precision": 0.6
+     },
+     "country": {
+      "predictions": 40,
+      "true_positives": 34,
+      "false_positives": 6,
+      "precision": 0.85
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 12
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 92,
+    "false_positives": 12,
+    "true_negatives": 198,
+    "false_negatives": 186,
+    "mislocated_count": 6,
+    "precision": 0.8846153846153846,
+    "recall": 0.33093525179856115,
+    "f1": 0.4816753926701571,
+    "accuracy": 0.6016597510373444,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 0.75,
+      "recall": 0.1111111111111111,
+      "true_positives": 3,
+      "false_positives": 1,
+      "false_negatives": 24,
+      "predictions": 4,
+      "prediction_groups": 3,
+      "evaluated_candidates": 124
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.030303030303030304,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 32,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 128
+     },
+     "city": {
+      "precision": 0.927536231884058,
+      "recall": 0.20447284345047922,
+      "true_positives": 64,
+      "false_positives": 5,
+      "false_negatives": 249,
+      "predictions": 69,
+      "prediction_groups": 51,
+      "evaluated_candidates": 658
+     },
+     "region": {
+      "precision": 0.75,
+      "recall": 0.03785488958990536,
+      "true_positives": 12,
+      "false_positives": 4,
+      "false_negatives": 305,
+      "predictions": 16,
+      "prediction_groups": 13,
+      "evaluated_candidates": 544
+     },
+     "country": {
+      "precision": 0.9180327868852459,
+      "recall": 0.11642411642411643,
+      "true_positives": 56,
+      "false_positives": 5,
+      "false_negatives": 425,
+      "predictions": 61,
+      "prediction_groups": 53,
+      "evaluated_candidates": 815
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 4,
+      "true_positives": 3,
+      "false_positives": 1,
+      "precision": 0.75
+     },
+     "neighborhood": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "city": {
+      "predictions": 62,
+      "true_positives": 58,
+      "false_positives": 4,
+      "precision": 0.9354838709677419
+     },
+     "region": {
+      "predictions": 8,
+      "true_positives": 5,
+      "false_positives": 3,
+      "precision": 0.625
+     },
+     "country": {
+      "predictions": 30,
+      "true_positives": 26,
+      "false_positives": 4,
+      "precision": 0.8666666666666667
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 13
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 90,
+    "false_positives": 14,
+    "true_negatives": 199,
+    "false_negatives": 188,
+    "mislocated_count": 9,
+    "precision": 0.8653846153846154,
+    "recall": 0.3237410071942446,
+    "f1": 0.4712041884816754,
+    "accuracy": 0.5995850622406639,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 1.0,
+      "recall": 0.06666666666666667,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 14,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 56
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.1111111111111111,
+      "true_positives": 2,
+      "false_positives": 0,
+      "false_negatives": 16,
+      "predictions": 2,
+      "prediction_groups": 2,
+      "evaluated_candidates": 57
+     },
+     "city": {
+      "precision": 0.9152542372881356,
+      "recall": 0.17252396166134185,
+      "true_positives": 54,
+      "false_positives": 5,
+      "false_negatives": 259,
+      "predictions": 59,
+      "prediction_groups": 46,
+      "evaluated_candidates": 658
+     },
+     "region": {
+      "precision": 0.7241379310344828,
+      "recall": 0.06687898089171974,
+      "true_positives": 21,
+      "false_positives": 8,
+      "false_negatives": 293,
+      "predictions": 29,
+      "prediction_groups": 24,
+      "evaluated_candidates": 567
+     },
+     "country": {
+      "precision": 0.9090909090909091,
+      "recall": 0.12474012474012475,
+      "true_positives": 60,
+      "false_positives": 6,
+      "false_negatives": 421,
+      "predictions": 66,
+      "prediction_groups": 56,
+      "evaluated_candidates": 815
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 1,
+      "true_positives": 1,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "neighborhood": {
+      "predictions": 1,
+      "true_positives": 1,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "city": {
+      "predictions": 57,
+      "true_positives": 52,
+      "false_positives": 5,
+      "precision": 0.9122807017543859
+     },
+     "region": {
+      "predictions": 11,
+      "true_positives": 6,
+      "false_positives": 5,
+      "precision": 0.5454545454545454
+     },
+     "country": {
+      "predictions": 34,
+      "true_positives": 30,
+      "false_positives": 4,
+      "precision": 0.8823529411764706
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 14
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 82,
+    "false_positives": 6,
+    "true_negatives": 200,
+    "false_negatives": 196,
+    "mislocated_count": 2,
+    "precision": 0.9318181818181818,
+    "recall": 0.2949640287769784,
+    "f1": 0.448087431693989,
+    "accuracy": 0.5850622406639004,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 1.0,
+      "recall": 0.025,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 39,
+      "predictions": 1,
+      "prediction_groups": 1,
+      "evaluated_candidates": 135
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.061224489795918366,
+      "true_positives": 3,
+      "false_positives": 0,
+      "false_negatives": 46,
+      "predictions": 3,
+      "prediction_groups": 3,
+      "evaluated_candidates": 143
+     },
+     "city": {
+      "precision": 0.9384615384615385,
+      "recall": 0.19488817891373802,
+      "true_positives": 61,
+      "false_positives": 4,
+      "false_negatives": 252,
+      "predictions": 65,
+      "prediction_groups": 51,
+      "evaluated_candidates": 658
+     },
+     "region": {
+      "precision": 1.0,
+      "recall": 0.01485148514851485,
+      "true_positives": 3,
+      "false_positives": 0,
+      "false_negatives": 199,
+      "predictions": 3,
+      "prediction_groups": 3,
+      "evaluated_candidates": 406
+     },
+     "country": {
+      "precision": 0.9428571428571428,
+      "recall": 0.06860706860706861,
+      "true_positives": 33,
+      "false_positives": 2,
+      "false_negatives": 448,
+      "predictions": 35,
+      "prediction_groups": 32,
+      "evaluated_candidates": 815
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 1,
+      "true_positives": 1,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "neighborhood": {
+      "predictions": 2,
+      "true_positives": 2,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "city": {
+      "predictions": 61,
+      "true_positives": 57,
+      "false_positives": 4,
+      "precision": 0.9344262295081968
+     },
+     "region": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "country": {
+      "predictions": 24,
+      "true_positives": 22,
+      "false_positives": 2,
+      "precision": 0.9166666666666666
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 15
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 89,
+    "false_positives": 8,
+    "true_negatives": 200,
+    "false_negatives": 189,
+    "mislocated_count": 4,
+    "precision": 0.9175257731958762,
+    "recall": 0.32014388489208634,
+    "f1": 0.4746666666666666,
+    "accuracy": 0.5995850622406639,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 1.0,
+      "recall": 0.021052631578947368,
+      "true_positives": 2,
+      "false_positives": 0,
+      "false_negatives": 93,
+      "predictions": 2,
+      "prediction_groups": 2,
+      "evaluated_candidates": 317
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.02197802197802198,
+      "true_positives": 2,
+      "false_positives": 0,
+      "false_negatives": 89,
+      "predictions": 2,
+      "prediction_groups": 2,
+      "evaluated_candidates": 249
+     },
+     "city": {
+      "precision": 0.9508196721311475,
+      "recall": 0.1853035143769968,
+      "true_positives": 58,
+      "false_positives": 3,
+      "false_negatives": 255,
+      "predictions": 61,
+      "prediction_groups": 49,
+      "evaluated_candidates": 658
+     },
+     "region": {
+      "precision": 0.7857142857142857,
+      "recall": 0.028350515463917526,
+      "true_positives": 11,
+      "false_positives": 3,
+      "false_negatives": 377,
+      "predictions": 14,
+      "prediction_groups": 13,
+      "evaluated_candidates": 728
+     },
+     "country": {
+      "precision": 0.9423076923076923,
+      "recall": 0.10187110187110188,
+      "true_positives": 49,
+      "false_positives": 3,
+      "false_negatives": 432,
+      "predictions": 52,
+      "prediction_groups": 47,
+      "evaluated_candidates": 815
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 2,
+      "true_positives": 2,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "neighborhood": {
+      "predictions": 1,
+      "true_positives": 1,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "city": {
+      "predictions": 58,
+      "true_positives": 55,
+      "false_positives": 3,
+      "precision": 0.9482758620689655
+     },
+     "region": {
+      "predictions": 8,
+      "true_positives": 6,
+      "false_positives": 2,
+      "precision": 0.75
+     },
+     "country": {
+      "predictions": 28,
+      "true_positives": 25,
+      "false_positives": 3,
+      "precision": 0.8928571428571429
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 16
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 100,
+    "false_positives": 14,
+    "true_negatives": 198,
+    "false_negatives": 178,
+    "mislocated_count": 8,
+    "precision": 0.8771929824561403,
+    "recall": 0.3597122302158273,
+    "f1": 0.510204081632653,
+    "accuracy": 0.6182572614107884,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 16,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 60
+     },
+     "neighborhood": {
+      "precision": 1.0,
+      "recall": 0.07894736842105263,
+      "true_positives": 3,
+      "false_positives": 0,
+      "false_negatives": 35,
+      "predictions": 3,
+      "prediction_groups": 3,
+      "evaluated_candidates": 108
+     },
+     "city": {
+      "precision": 0.9253731343283582,
+      "recall": 0.19808306709265175,
+      "true_positives": 62,
+      "false_positives": 5,
+      "false_negatives": 251,
+      "predictions": 67,
+      "prediction_groups": 53,
+      "evaluated_candidates": 658
+     },
+     "region": {
+      "precision": 0.8888888888888888,
+      "recall": 0.020618556701030927,
+      "true_positives": 8,
+      "false_positives": 1,
+      "false_negatives": 380,
+      "predictions": 9,
+      "prediction_groups": 9,
+      "evaluated_candidates": 728
+     },
+     "country": {
+      "precision": 0.8405797101449275,
+      "recall": 0.12058212058212059,
+      "true_positives": 58,
+      "false_positives": 11,
+      "false_negatives": 423,
+      "predictions": 69,
+      "prediction_groups": 63,
+      "evaluated_candidates": 815
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "neighborhood": {
+      "predictions": 3,
+      "true_positives": 3,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "city": {
+      "predictions": 63,
+      "true_positives": 58,
+      "false_positives": 5,
+      "precision": 0.9206349206349206
+     },
+     "region": {
+      "predictions": 3,
+      "true_positives": 2,
+      "false_positives": 1,
+      "precision": 0.6666666666666666
+     },
+     "country": {
+      "predictions": 45,
+      "true_positives": 37,
+      "false_positives": 8,
+      "precision": 0.8222222222222222
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 17
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 81,
+    "false_positives": 10,
+    "true_negatives": 199,
+    "false_negatives": 197,
+    "mislocated_count": 5,
+    "precision": 0.8901098901098901,
+    "recall": 0.29136690647482016,
+    "f1": 0.4390243902439025,
+    "accuracy": 0.5809128630705395,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": 1.0,
+      "recall": 0.056338028169014086,
+      "true_positives": 4,
+      "false_positives": 0,
+      "false_negatives": 67,
+      "predictions": 4,
+      "prediction_groups": 4,
+      "evaluated_candidates": 248
+     },
+     "neighborhood": {
+      "precision": 0.7777777777777778,
+      "recall": 0.1076923076923077,
+      "true_positives": 7,
+      "false_positives": 2,
+      "false_negatives": 58,
+      "predictions": 9,
+      "prediction_groups": 9,
+      "evaluated_candidates": 206
+     },
+     "city": {
+      "precision": 0.9629629629629629,
+      "recall": 0.16613418530351437,
+      "true_positives": 52,
+      "false_positives": 2,
+      "false_negatives": 261,
+      "predictions": 54,
+      "prediction_groups": 42,
+      "evaluated_candidates": 658
+     },
+     "region": {
+      "precision": 0.7777777777777778,
+      "recall": 0.03608247422680412,
+      "true_positives": 14,
+      "false_positives": 4,
+      "false_negatives": 374,
+      "predictions": 18,
+      "prediction_groups": 17,
+      "evaluated_candidates": 728
+     },
+     "country": {
+      "precision": 0.8695652173913043,
+      "recall": 0.08316008316008316,
+      "true_positives": 40,
+      "false_positives": 6,
+      "false_negatives": 441,
+      "predictions": 46,
+      "prediction_groups": 44,
+      "evaluated_candidates": 815
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 4,
+      "true_positives": 4,
+      "false_positives": 0,
+      "precision": 1.0
+     },
+     "neighborhood": {
+      "predictions": 7,
+      "true_positives": 5,
+      "false_positives": 2,
+      "precision": 0.7142857142857143
+     },
+     "city": {
+      "predictions": 42,
+      "true_positives": 41,
+      "false_positives": 1,
+      "precision": 0.9761904761904762
+     },
+     "region": {
+      "predictions": 7,
+      "true_positives": 5,
+      "false_positives": 2,
+      "precision": 0.7142857142857143
+     },
+     "country": {
+      "predictions": 31,
+      "true_positives": 26,
+      "false_positives": 5,
+      "precision": 0.8387096774193549
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 18
+   },
+   {
+    "fold_count": 5,
+    "true_positives": 88,
+    "false_positives": 10,
+    "true_negatives": 200,
+    "false_negatives": 190,
+    "mislocated_count": 6,
+    "precision": 0.8979591836734694,
+    "recall": 0.31654676258992803,
+    "f1": 0.4680851063829787,
+    "accuracy": 0.5975103734439834,
+    "artwork_count": 482,
+    "depicted_artwork_count": 278,
+    "train_only_artwork_count": 16,
+    "metrics_by_level": {
+     "exact_place": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 17,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 59
+     },
+     "neighborhood": {
+      "precision": null,
+      "recall": 0.0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 20,
+      "predictions": 0,
+      "prediction_groups": 0,
+      "evaluated_candidates": 52
+     },
+     "city": {
+      "precision": 0.9344262295081968,
+      "recall": 0.18210862619808307,
+      "true_positives": 57,
+      "false_positives": 4,
+      "false_negatives": 256,
+      "predictions": 61,
+      "prediction_groups": 48,
+      "evaluated_candidates": 658
+     },
+     "region": {
+      "precision": 0.8181818181818182,
+      "recall": 0.02786377708978328,
+      "true_positives": 9,
+      "false_positives": 2,
+      "false_negatives": 314,
+      "predictions": 11,
+      "prediction_groups": 11,
+      "evaluated_candidates": 602
+     },
+     "country": {
+      "precision": 0.9148936170212766,
+      "recall": 0.0893970893970894,
+      "true_positives": 43,
+      "false_positives": 4,
+      "false_negatives": 438,
+      "predictions": 47,
+      "prediction_groups": 42,
+      "evaluated_candidates": 815
+     }
+    },
+    "decisions_by_level": {
+     "exact_place": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "neighborhood": {
+      "predictions": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "precision": null
+     },
+     "city": {
+      "predictions": 61,
+      "true_positives": 57,
+      "false_positives": 4,
+      "precision": 0.9344262295081968
+     },
+     "region": {
+      "predictions": 8,
+      "true_positives": 6,
+      "false_positives": 2,
+      "precision": 0.75
+     },
+     "country": {
+      "predictions": 29,
+      "true_positives": 25,
+      "false_positives": 4,
+      "precision": 0.8620689655172413
+     }
+    },
+    "grouping": "connected_artwork_and_target_entities",
+    "thresholds_tuned_inside_outer_training_folds": true,
+    "shuffle_seed": 19
+   }
+  ]
+ }
+}

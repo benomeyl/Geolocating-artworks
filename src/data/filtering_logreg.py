@@ -39,11 +39,17 @@ from sklearn.metrics import precision_recall_curve
 from sklearn.model_selection import GroupKFold, StratifiedGroupKFold
 
 try:
+    from src.data.llm_candidates import (
+        LLM_VERIFIED_COLUMN, llm_verified_feature, merge_llm_candidates, verified_precise_places,
+    )
     from src.data.llm_places import LLM_FEATURE_COLUMNS, candidate_llm_features
-    from src.geolocation.gazetter import haversine_distance_km, resolve_artwork_places, resolve_location
+    from src.geolocation.gazetter import _with_hierarchy, haversine_distance_km, resolve_artwork_places, resolve_location
 except ModuleNotFoundError:
+    from data.llm_candidates import (
+        LLM_VERIFIED_COLUMN, llm_verified_feature, merge_llm_candidates, verified_precise_places,
+    )
     from data.llm_places import LLM_FEATURE_COLUMNS, candidate_llm_features
-    from geolocation.gazetter import haversine_distance_km, resolve_artwork_places, resolve_location
+    from geolocation.gazetter import _with_hierarchy, haversine_distance_km, resolve_artwork_places, resolve_location
 
 
 # ---------------------------------------------------------------------------
@@ -1968,6 +1974,10 @@ def evaluate_hierarchical_work_predictions(
     predicted at the wrong place counts as both a false positive and a false
     negative ("mislocated"). "undeterminable" artworks are left out: no
     decision about them can be judged right or wrong.
+
+    `decisions_by_level` counts the artworks published at each level and
+    how many are right there: the precision of what each level actually
+    publishes, unlike the candidate-level counts of _count_level_decisions.
     """
     rows_by_artwork = defaultdict(list)
     for row_index, row in table.iterrows():
@@ -1983,6 +1993,7 @@ def evaluate_hierarchical_work_predictions(
     true_positives = false_positives = true_negatives = false_negatives = 0
     mislocated_count = 0
     evaluated_artworks = 0
+    decisions_by_level = {level: {"predictions": 0, "true_positives": 0} for level in specificity}
     for artwork_id, actual_status in artwork_statuses.items():
         if actual_status == "undeterminable":
             continue
@@ -1999,11 +2010,16 @@ def evaluate_hierarchical_work_predictions(
                 and actual_level in specificity
                 and specificity[actual_level] <= specificity[selected_level]
             )
-            decisions.append((specificity[selected_level], -row_scores[selected_level], correct_at_level))
+            decisions.append(
+                (specificity[selected_level], -row_scores[selected_level], correct_at_level, selected_level)
+            )
 
         selected = min(decisions) if decisions else None
         actual_depicted = actual_status == "depicted"
         predicted = selected is not None
+        if predicted:
+            decisions_by_level[selected[3]]["predictions"] += 1
+            decisions_by_level[selected[3]]["true_positives"] += int(actual_depicted and selected[2])
         if actual_depicted and predicted and selected[2]:
             true_positives += 1
         elif actual_depicted:
@@ -2030,6 +2046,7 @@ def evaluate_hierarchical_work_predictions(
         "accuracy": _ratio(true_positives + true_negatives, evaluated_artworks),
         "artwork_count": evaluated_artworks,
         "depicted_artwork_count": true_positives + false_negatives,
+        "decisions_by_level": decisions_by_level,
         "metrics_are_threshold_tuning_estimates": True,
     }
 
@@ -2137,6 +2154,7 @@ def evaluate_hierarchical_grouped_cv(
     totals = Counter()
     level_totals = {level: Counter() for level in GEOGRAPHIC_LEVELS}
     level_prediction_groups = {level: set() for level in GEOGRAPHIC_LEVELS}
+    decision_totals = {level: Counter() for level in GEOGRAPHIC_LEVELS}
     folds = []
     training_options = training_options or {}
 
@@ -2180,6 +2198,9 @@ def evaluate_hierarchical_grouped_cv(
             records={artwork_id: artwork_statuses[artwork_id] for artwork_id in test_ids},
         )
         _count_level_decisions(level_totals, level_prediction_groups, model, test_table, scores_by_row)
+        for level, counts in metrics["decisions_by_level"].items():
+            decision_totals[level]["predictions"] += counts["predictions"]
+            decision_totals[level]["true_positives"] += counts["true_positives"]
         for metric in (
             "true_positives",
             "false_positives",
@@ -2237,6 +2258,15 @@ def evaluate_hierarchical_grouped_cv(
         "depicted_artwork_count": totals["depicted_artwork_count"],
         "train_only_artwork_count": len(train_only_ids),
         "metrics_by_level": per_level,
+        "decisions_by_level": {
+            level: {
+                "predictions": counts["predictions"],
+                "true_positives": counts["true_positives"],
+                "false_positives": counts["predictions"] - counts["true_positives"],
+                "precision": counts["true_positives"] / counts["predictions"] if counts["predictions"] else None,
+            }
+            for level, counts in decision_totals.items()
+        },
         "grouping": "connected_artwork_and_target_entities",
         "thresholds_tuned_inside_outer_training_folds": True,
         "shuffle_seed": shuffle_seed,
@@ -2318,6 +2348,31 @@ def evaluate_repeated_grouped_cv(records, table, *, repeats=10, n_jobs=1, n_spli
 # Hierarchical model: prediction
 # ---------------------------------------------------------------------------
 
+def _level_confidence(level_model):
+    """Measured precision of a level, attached to each of its predictions.
+
+    Models validated on repeated partitions (run_pipeline.deployable_levels)
+    give the precision pooled over every partition and its 95 % Wilson
+    interval; older models fall back to the single outer partition, then to
+    the threshold-tuning estimate.
+    """
+    summary = level_model.get("repeated_cv_summary")
+    if summary and summary.get("pooled_precision") is not None:
+        low, high = summary["pooled_precision_interval"]
+        return {
+            "confidence": summary["pooled_precision"],
+            "confidence_interval": [low, high],
+            "confidence_basis": "repeated_outer_grouped_cv_pooled_precision",
+            "confidence_support": round(summary["predictions_per_partition"] * summary["partitions"]),
+        }
+    return {
+        "confidence": level_model.get("outer_cv_precision", level_model.get("oof_precision")),
+        "confidence_interval": list(level_model.get("outer_cv_precision_interval") or [None, None]),
+        "confidence_basis": "outer_grouped_cv_empirical_precision",
+        "confidence_support": level_model.get("outer_cv_prediction_groups", level_model.get("oof_prediction_groups")),
+    }
+
+
 def _level_decisions(feature_row, candidate_level, model, specificity):
     """Score a candidate with every usable level.
 
@@ -2347,12 +2402,7 @@ def _level_decisions(feature_row, candidate_level, model, specificity):
             decisions.append({
                 "level": level,
                 "model_score": probability,
-                "confidence": level_model.get("outer_cv_precision", level_model.get("oof_precision")),
-                "confidence_basis": "outer_grouped_cv_empirical_precision",
-                "confidence_support": level_model.get(
-                    "outer_cv_prediction_groups",
-                    level_model.get("oof_prediction_groups"),
-                ),
+                **_level_confidence(level_model),
                 "target_precision": level_model["target_precision"],
                 "threshold": level_model["threshold"],
             })
@@ -2370,6 +2420,11 @@ def model_uses_llm(model):
     return bool(set(model.get("feature_columns") or []) & set(LLM_FEATURE_COLUMNS))
 
 
+def model_uses_llm_candidates(model):
+    """True if a saved model was trained with the LLM's confirmed places as candidates (data/llm_candidates.py)."""
+    return LLM_VERIFIED_COLUMN in (model.get("feature_columns") or [])
+
+
 def predict_with_hierarchical_model(
     records,
     candidates_by_artwork,
@@ -2380,6 +2435,7 @@ def predict_with_hierarchical_model(
     geocode_top_k=3,
     nli_scorer=None,
     llm=None,
+    wikidata_client=None,
 ):
     """Predict the most specific sufficiently precise geographic level.
 
@@ -2390,6 +2446,10 @@ def predict_with_hierarchical_model(
     NLI features needs `nli_scorer`; one trained with the LLM features needs
     `llm` (a data/llm_places.LocalLlm), which reads only the artworks that
     have candidates. Its answer is returned as `llm_answer`.
+    A model trained with the LLM candidates (`model_uses_llm_candidates`)
+    also gets the precise places of that answer confirmed by a gazetteer
+    (data/llm_candidates.py, `wikidata_client` used for the confirmation);
+    they are flagged `from_llm` in the candidates.
     """
     if geocode_top_k < 1:
         raise ValueError("geocode_top_k must be at least 1.")
@@ -2400,6 +2460,7 @@ def predict_with_hierarchical_model(
     uses_llm = model_uses_llm(model)
     if llm is None and uses_llm:
         raise ValueError("This model uses LLM features: pass an llm (data/llm_places.LocalLlm).")
+    uses_llm_candidates = model_uses_llm_candidates(model)
     specificity = {level: index for index, level in enumerate(model["specificity_order"])}
     alternatives_cache = {}
     results = {}
@@ -2417,13 +2478,25 @@ def predict_with_hierarchical_model(
         locations = _geocode_artwork(geocoded, alternatives_cache, gazetteer_conn, nominatim_client)
         locations += [None] * (len(grouped_candidates) - len(geocoded))
         llm_answer = llm.read_places(artwork)[0] if uses_llm and grouped_candidates else None
+        candidates = [(occurrences, location, False) for occurrences, location in zip(grouped_candidates, locations)]
+        verified = []
+        if uses_llm_candidates and llm_answer:
+            verified = [
+                (place, _with_hierarchy(location, nominatim_client))
+                for place, location in verified_precise_places(llm_answer, nominatim_client, wikidata_client)
+            ]
+            candidates = merge_llm_candidates(
+                list(zip(grouped_candidates, locations)), verified, _artwork_text_fields(artwork)
+            )
 
         scored_candidates = []
-        for occurrences, location in zip(grouped_candidates, locations):
+        for occurrences, location, from_llm in candidates:
             place_name = occurrences[0]["place"]
             features = _hierarchical_candidate_features(occurrences, location, artwork, nli_scorer)
             if uses_llm:
                 features.update(candidate_llm_features(place_name, llm_answer))
+            if uses_llm_candidates:
+                features[LLM_VERIFIED_COLUMN] = llm_verified_feature(location, verified)
             feature_row =np.asarray([[features[column] for column in feature_columns]], dtype=float)
             candidate_level = _candidate_geographic_level(location)
             level_scores, decisions = _level_decisions(feature_row, candidate_level, model, specificity)
@@ -2435,6 +2508,7 @@ def predict_with_hierarchical_model(
                 "level_scores": level_scores,
                 "decision": decisions[0] if decisions else None,
                 "champs": sorted({occurrence["field"] for occurrence in occurrences}),
+                "from_llm": from_llm,
             })
 
         accepted = sorted(

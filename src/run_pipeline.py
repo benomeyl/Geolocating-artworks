@@ -40,6 +40,8 @@ from data.filtering_logreg import (
     build_geographic_label_table,
     evaluate_hierarchical_grouped_cv,
     evaluate_repeated_grouped_cv,
+    model_uses_llm,
+    model_uses_llm_candidates,
     model_uses_nli,
     train_hierarchical_model,
     predict_with_hierarchical_model,
@@ -49,7 +51,11 @@ from data.filtering_logreg import (
     evaluate_binary_predictions,
     evaluate_place_identity,
 )
+from data.llm_places import LocalLlm
 from data.nli import DEFAULT_NLI_CACHE, NliScorer
+
+# Local LLM read by the hybrid models (data/llm_places.py, served by Ollama).
+DEFAULT_LLM_MODEL = "gemma3:4b"
 
 
 # ---------------------------------------------------------------------------
@@ -163,6 +169,46 @@ def _format_optional(value):
 # train
 # ---------------------------------------------------------------------------
 
+# Precision a level must reach over the repeated outer partitions to be
+# published (rule D). It is separate from the target used to tune the
+# thresholds (GEOGRAPHIC_TARGET_PRECISION, 0.90 + margin): the thresholds
+# stay strict, but a level measured at 0.85 is still published, each
+# prediction carrying the measured precision of its level (decision
+# "confidence"). Chosen on 2026-12-03 with the supervisor: 0.80.
+PUBLICATION_PRECISION = 0.80
+
+
+def level_runs(level, repeated):
+    """Per-partition counts of one level: the artworks it publishes (`decisions_by_level`).
+
+    Older validations only have `metrics_by_level`, which counts every
+    candidate crossing the level's threshold, even when the artwork is
+    finally published at another level or by another candidate.
+    """
+    return [
+        (run.get("decisions_by_level") or run["metrics_by_level"])[level] for run in repeated["runs"]
+    ]
+
+
+def repeated_level_summary(level, repeated):
+    """Precision of one level over the repeated partitions: mean, pooled, Wilson interval, volume."""
+    level_runs_ = level_runs(level, repeated)
+    basis = "published_decisions" if repeated["runs"] and "decisions_by_level" in repeated["runs"][0] else "candidates"
+    precisions = [level_run["precision"] for level_run in level_runs_ if level_run["precision"] is not None]
+    predictions = sum(level_run["predictions"] for level_run in level_runs_)
+    true_positives = sum(level_run["true_positives"] for level_run in level_runs_)
+    return {
+        "basis": basis,
+        "partitions": len(level_runs_),
+        "partitions_with_predictions": len(precisions),
+        "mean_precision": float(np.mean(precisions)) if precisions else None,
+        "pooled_precision": true_positives / predictions if predictions else None,
+        "pooled_precision_interval": wilson_interval(true_positives, predictions),
+        "predictions_per_partition": predictions / len(level_runs_),
+        "false_positives_per_partition": (predictions - true_positives) / len(level_runs_),
+    }
+
+
 def _repeated_level_is_deployable(level, target, repeated, minimum_predictions, worst_case_margin):
     """Rule D: mean precision over the repeated partitions >= target, and the
     lower 95 % Wilson bound of the precision pooled over all partitions >= target - margin.
@@ -173,15 +219,12 @@ def _repeated_level_is_deployable(level, target, repeated, minimum_predictions, 
     0.915 over 1272 predictions), while the Wilson bound tightens as the
     evidence grows.
     """
-    level_runs = [run["metrics_by_level"][level] for run in repeated["runs"]]
-    precisions = [level_run["precision"] for level_run in level_runs]
-    predictions = [level_run["predictions"] for level_run in level_runs]
-    true_positives = sum(level_run["true_positives"] for level_run in level_runs)
-    lower_bound = wilson_interval(true_positives, sum(predictions))[0]
+    summary = repeated_level_summary(level, repeated)
+    lower_bound = summary["pooled_precision_interval"][0]
     return (
-        all(precision is not None for precision in precisions)
-        and float(np.mean(predictions)) >= minimum_predictions
-        and float(np.mean(precisions)) >= target
+        summary["partitions_with_predictions"] == summary["partitions"]
+        and summary["predictions_per_partition"] >= minimum_predictions
+        and summary["mean_precision"] >= target
         and lower_bound >= target - worst_case_margin
     )
 
@@ -193,6 +236,7 @@ def deployable_levels(
     minimum_predictions,
     repeated=None,
     worst_case_margin=0.05,
+    publication_precision=None,
 ):
     """Copy outer-CV metrics into each level and return the levels that can be deployed.
 
@@ -203,6 +247,11 @@ def deployable_levels(
     it predicts on every partition. Without it, the
     precision of the single fixed partition must reach the target with enough
     predictions and prediction groups.
+
+    The target is `publication_precision` when given (PUBLICATION_PRECISION
+    for `train`), otherwise the level's threshold-tuning target. The repeated
+    summary of each level is stored in `repeated_cv_summary`: predictions use
+    it as their confidence.
     """
     levels = []
     for level, level_model in model["levels"].items():
@@ -213,21 +262,32 @@ def deployable_levels(
         level_model["outer_cv_predictions"] = outer["predictions"]
         level_model["outer_cv_false_positives"] = outer["false_positives"]
         level_model["outer_cv_precision_interval"] = wilson_interval(outer["true_positives"], outer["predictions"])
+        target = level_model["target_precision"] if publication_precision is None else publication_precision
+        level_model["publication_precision"] = target
         if repeated is not None:
+            level_model["repeated_cv_summary"] = repeated_level_summary(level, repeated)
             if level_model["status"] == "active" and _repeated_level_is_deployable(
-                level, level_model["target_precision"], repeated, minimum_predictions, worst_case_margin
+                level, target, repeated, minimum_predictions, worst_case_margin
             ):
                 levels.append(level)
             continue
         if (
             level_model["status"] == "active"
             and outer["precision"] is not None
-            and outer["precision"] >= level_model["target_precision"]
+            and outer["precision"] >= target
             and outer["prediction_groups"] >= minimum_prediction_groups
             and outer["predictions"] >= minimum_predictions
         ):
             levels.append(level)
     return levels
+
+
+def deployment_rule_text(repeated, publication_precision):
+    """Human-readable deployment rule stored in the model."""
+    target = f"{publication_precision:.2f}" if publication_precision is not None else "the tuning target"
+    if repeated is None:
+        return f"fixed-partition precision >= {target}"
+    return f"mean precision over shuffled partitions >= {target} and pooled Wilson lower bound >= {target} - 0.05"
 
 
 def print_training_report(model, nested_metrics, minimum_work_recall):
@@ -317,16 +377,20 @@ def print_repeated_cv_report(repeated):
         f"TP={_format_spread(summary['true_positives'], 1)} "
         f"FP={_format_spread(summary['false_positives'], 1)}"
     )
-    for level, level_metrics in repeated["metrics_by_level"].items():
+    print("  Œuvres publiées à chaque niveau (tous les niveaux qui ont un seuil):")
+    for level in repeated["metrics_by_level"]:
+        summary = repeated_level_summary(level, repeated)
+        low, high = summary["pooled_precision_interval"]
+        interval = f" [{low:.2f} – {high:.2f}]" if low is not None else ""
         print(
-            f"  {level:<16s} précision={_format_spread(level_metrics['precision'])} "
-            f"(cumulée {_format_optional(level_metrics['pooled_precision'])}) "
-            f"prédictions={_format_spread(level_metrics['predictions'], 1)} "
-            f"découpages avec prédictions={level_metrics['runs_with_predictions']}/{repeated['repeats']}"
+            f"  {level:<16s} précision moy.={_format_optional(summary['mean_precision'])} "
+            f"cumulée={_format_optional(summary['pooled_precision'])}{interval} "
+            f"prédictions={summary['predictions_per_partition']:.1f} FP={summary['false_positives_per_partition']:.1f} "
+            f"par découpage, découpages avec prédictions={summary['partitions_with_predictions']}/{summary['partitions']}"
         )
     print(
-        "  Note: avec plusieurs découpages, la déployabilité est décidée ici (règle D): "
-        "moyenne >= cible et borne basse de Wilson (95 %, prédictions cumulées) >= cible - 0.05."
+        "  Note: avec plusieurs découpages, la publication est décidée ici (règle D): "
+        "moyenne >= précision de publication et borne basse de Wilson (95 %, cumulée) >= celle-ci - 0.05."
     )
 
 
@@ -385,12 +449,10 @@ def cmd_train(args):
         )
         model["repeated_cv_metrics"] = repeated
     model["deployable_levels"] = deployable_levels(
-        model, nested_metrics, args.minimum_prediction_groups, args.minimum_predictions, repeated
+        model, nested_metrics, args.minimum_prediction_groups, args.minimum_predictions, repeated,
+        publication_precision=args.publication_precision,
     )
-    model["deployment_rule"] = (
-        "mean precision over shuffled partitions >= target and pooled Wilson lower bound >= target - 0.05"
-        if repeated is not None else "fixed-partition precision >= target"
-    )
+    model["deployment_rule"] = deployment_rule_text(repeated, args.publication_precision)
     model["training_metadata"] = {
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "records_file": str(args.records),
@@ -599,6 +661,8 @@ def predict_hierarchical(args, model, records, candidates_by_artwork):
             nominatim_client=make_nominatim_client(args),
             geocode_top_k=args.geocode_top_k,
             nli_scorer=NliScorer(cache_path=args.nli_cache) if model_uses_nli(model) else None,
+            llm=LocalLlm(args.llm_model) if model_uses_llm(model) else None,
+            wikidata_client=WikidataClient(cache_path=args.wikidata_cache) if model_uses_llm_candidates(model) else None,
         )
 
     output = []
@@ -781,6 +845,13 @@ def main():
     train_parser.add_argument("--minimum-positive-groups", type=int, default=5)
     train_parser.add_argument("--minimum-prediction-groups", type=int, default=5)
     train_parser.add_argument("--minimum-predictions", type=int, default=5)
+    train_parser.add_argument(
+        "--publication-precision",
+        type=float,
+        default=PUBLICATION_PRECISION,
+        help="Précision qu'un niveau doit atteindre en validation répétée pour être publié "
+        f"(règle D, défaut {PUBLICATION_PRECISION}); les seuils restent réglés sur 0,90.",
+    )
     add_label_arguments(train_parser)
     add_geocoder_arguments(train_parser)
     train_parser.set_defaults(func=cmd_train)
@@ -819,6 +890,11 @@ def main():
     predict_parser.add_argument("--output", default="predictions.json", help="Fichier de sortie des prédictions.")
     predict_parser.add_argument("--gazetteer", default="data/gazetter/geonames.db", help="Base SQLite GeoNames.")
     predict_parser.add_argument("--geocode-top-k", type=int, default=3, help="Nombre maximal de candidats géocodés par œuvre.")
+    predict_parser.add_argument(
+        "--llm-model",
+        default=DEFAULT_LLM_MODEL,
+        help="Modèle Ollama qui lit les œuvres pour les features LLM (modèles hybrides seulement).",
+    )
     add_geocoder_arguments(predict_parser)
     predict_parser.set_defaults(func=cmd_predict)
 

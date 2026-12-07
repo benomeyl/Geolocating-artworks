@@ -1,0 +1,36 @@
+[info] 547 œuvres chargées depuis data/raw/gold_standard/gold_dataset.json.
+[info] 442 œuvres enrichies depuis le dump AIC.
+
+=== v16-add ===
+  precision          0.896 ± 0.024  (min 0.840, max 0.939)
+  recall             0.309 ± 0.031  (min 0.255, max 0.374)
+  true_positives    85.950 ± 8.482  (min 71.000, max 104.000)
+  false_positives   10.050 ± 2.783  (min 6.000, max 16.000)
+  niveau          précision moy. (min)   prédictions/découpage   FP total   (decisions_by_level)
+  exact_place     1.000 (1.000)            0.3                    0
+  neighborhood    0.936 (0.750)            1.1                    3
+  city            0.938 (0.889)           50.5                   63  déployé
+  region          0.657 (0.500)            6.7                   47
+  country         0.883 (0.788)           37.4                   88  déployé
+  publié (niveaux city, country): 1607 TP / 151 FP sur 20 découpages, précision 0.914 [0.90 – 0.93]
+
+=== v16-fix ===
+  precision          0.894 ± 0.020  (min 0.865, max 0.936)
+  recall             0.327 ± 0.025  (min 0.273, max 0.371)
+  true_positives    90.900 ± 6.920  (min 76.000, max 103.000)
+  false_positives   10.850 ± 2.475  (min 6.000, max 15.000)
+  niveau          précision moy. (min)   prédictions/découpage   FP total   (decisions_by_level)
+  exact_place     0.933 (0.500)            2.3                    5
+  neighborhood    0.915 (0.667)            4.2                   12
+  city            0.946 (0.912)           55.5                   61  déployé
+  region          0.635 (0.333)            6.3                   48
+  country         0.864 (0.786)           33.4                   91  déployé
+  publié (niveaux city, country): 1627 TP / 152 FP sur 20 découpages, précision 0.915 [0.90 – 0.93]
+
+--- v16-fix − v16-add (apparié, 20 découpages) ---
+  false_positives   +0.800 ± 2.891   mieux 8/20, moins bien 10/20
+  precision         -0.002 ± 0.028   mieux 9/20, moins bien 11/20
+  true_positives    +4.950 ± 8.675   mieux 14/20, moins bien 5/20
+  recall            +0.018 ± 0.031   mieux 14/20, moins bien 5/20
+
+[ok] Métriques par découpage dans results/compare_v16_llm_candidates.json

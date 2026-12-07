@@ -1,4 +1,4 @@
-# Pipeline de géolocalisation des œuvres — état au 19/11/2026
+# Pipeline de géolocalisation des œuvres — état au 03/12/2026
 
 ## 1. Objectif
 
@@ -537,12 +537,135 @@ La prédiction calcule maintenant les features LLM
 (`predict_with_hierarchical_model(llm=...)`). Le NER et le NLI tournent sur
 le GPU quand CUDA est disponible.
 
+### Modèle de production : hybride, publication à 0,80 (03/12/2026)
+
+Décision prise avec le professeur : le modèle hybride devient le modèle de
+production, et un niveau est publié dès que sa précision mesurée est
+« assez élevée ».
+
+**Seuil de publication distinct du réglage.**
+- Les seuils restent réglés pour 0,90 + marge (`GEOGRAPHIC_TARGET_PRECISION`).
+- Un niveau est publié si la règle D est satisfaite avec
+  `PUBLICATION_PRECISION` = 0,80 (`run_pipeline.py`) : moyenne sur 20
+  découpages ≥ 0,80 et borne basse de Wilson cumulée ≥ 0,75.
+- Option `--publication-precision` dans `train`, `train_from_table.py` et
+  `compare_tables.py`.
+- `scripts/set_publication_levels.py` réapplique la règle à un modèle
+  sauvegardé, sans le réentraîner.
+
+**La règle porte désormais sur les œuvres publiées.**
+- Avant, `metrics_by_level` comptait chaque candidat qui franchit le seuil
+  d'un niveau, même si l'œuvre était finalement publiée à un autre niveau
+  ou par un autre candidat.
+- `decisions_by_level` (dans `evaluate_hierarchical_work_predictions`)
+  compte les œuvres réellement publiées à chaque niveau, quand tous les
+  niveaux qui ont un seuil sont actifs. La règle D et `compare_tables.py`
+  l'utilisent quand elle existe.
+
+**Confiance de chaque prédiction.** Chaque décision porte la précision
+cumulée de son niveau (`confidence`) et son intervalle de Wilson à 95 %
+(`confidence_interval`) ; dans le CSV, ce sont les colonnes
+`empirical_precision` et `precision_interval`.
+
+**Modèle `results/model_hierarchical_v15_hybrid_pub80.joblib`.**
+Entraîné avec `train_from_table.py` sur `feature_table_v15_llm.pkl` et
+`hybrid_options.json` (log : `results/train_v15_hybrid_pub80.log`).
+
+| Niveau | Statut | Précision des œuvres publiées (20 découpages) | Publications / découpage | FP / découpage |
+|---|---|---|---|---|
+| Lieu exact | pas de seuil sur tout le gold | (0,81 [0,65–0,91]) | 1,6 | 0,3 |
+| Quartier | pas de seuil | (0,54) | 0,7 | 0,3 |
+| **Ville** | **publié** | **0,84 [0,79–0,88]** | 14,2 | 2,2 |
+| Région | seuil, non publié | 0,79 [0,69–0,86], 18/20 découpages | 4,7 | 1,0 |
+| **Pays** | **publié** | **0,89 [0,87–0,91]** | 41,8 | 4,5 |
+
+Ensemble, la ville et le pays donnent une précision d'environ 0,88. Pour
+comparaison, le pays seul, compté par candidat, était à 0,91.
+`run_pipeline.py predict` passe Gemma (`--llm-model`, `gemma3:4b` par
+défaut) aux modèles hybrides. Ollama doit donc tourner, de préférence sur
+GPU.
+
+**Pourquoi la région est faible** (8 découpages, 39 œuvres publiées à ce
+niveau, 31 justes) :
+- **Aucune vraie région** (Illinois, Normandie…) n'est publiée au niveau
+  région. Les 39 décisions sont des villes (31) ou des lieux exacts (7)
+  dont le score est trop faible pour la ville, mais qui passent le seuil de
+  la région.
+- La région récupère donc **les candidats douteux**. Leur doute porte
+  surtout sur la question « l'œuvre montre-t-elle ce lieu ? » : remonter
+  d'un niveau ne corrige pas cette erreur. Sur 8 erreurs :
+  - 6 portent sur des œuvres qui ne montrent pas le lieu (*Perv's House,
+    Chicago* ×4, une copie d'une image des grottes de Mogao, une
+    « Badische Kleinstadt » imaginaire) ;
+  - 2 viennent d'un homonyme (Boa Vista, la ville, au lieu de la Quinta da
+    Boa Vista à Rio).
+- Le seuil de la région est réglé sur 11 prédictions hors-fold, toutes
+  justes : l'estimation est optimiste.
+- Non publiée, la région laisse ses œuvres retomber au pays quand leur
+  score le permet.
+
+### v16 : les lieux de Gemma comme candidats (05–07/12/2026, à entraîner)
+
+**Diagnostic (gold, 157 œuvres annotées « lieu exact »).** Seules 80
+d'entre elles ont le bon lieu parmi leurs candidats. Pour les 77 autres :
+
+| Cause | Œuvres | Récupérées par Gemma |
+|---|---|---|
+| Nom lu, introuvable pour le géocodeur | 26 | 6 |
+| Nom lu, géocodé ailleurs (homonyme) | 25 | 9 |
+| Nom mal extrait par la NER | 17 | 8 |
+| Lieu absent du texte | 6 | 0 |
+| Presque juste (niveau, tolérance) | 3 | 2 |
+
+Une recherche Wikidata sans LLM récupère autant de lieux (28), mais ajoute
+plus du double de lieux faux (36 contre 15).
+
+**Mécanisme** (`src/data/llm_candidates.py`). Un lieu lu par Gemma devient
+candidat s'il remplit trois conditions :
+- il est précis (ni ville, ni région, ni pays) et n'est pas un lieu
+  d'origine ;
+- ses mots sont dans les métadonnées ;
+- `verify_place` le confirme dans la ville ou la région donnée par Gemma.
+
+Un candidat NER qui porte les mêmes mots est déplacé vers ce lieu ; sinon,
+le lieu est ajouté (variante « fix »). Un candidat de ville dont le centre
+est proche du monument ne compte pas comme « déjà là ». La feature
+`llm_verified_place` vaut 1 pour un candidat précis placé à un lieu
+confirmé.
+
+La même fonction (`merge_llm_candidates`) sert à la prédiction
+(`predict_with_hierarchical_model`) ; `scripts/add_llm_candidates.py`
+applique les mêmes règles aux lignes de la table d'entraînement.
+
+**Table** `results/feature_table_v16_fix.pkl` :
+- 105 œuvres sur 157 ont le bon lieu exact parmi leurs candidats, contre 80
+  (+26, dont 16 AIC) ;
+- 1 seule régression : Gemma traduit « cathédrale de Valence » par la
+  cathédrale de Valencia, en Espagne, et le candidat juste est déplacé.
+
+**Résultats préliminaires** (table construite avant la correction
+« centre-ville », 20 découpages, `results/compare_v16_llm_candidates.log`) :
+- toutes collections : 90,9 œuvres justes par découpage contre 54,5, pour
+  10,8 faux positifs contre 8,3 ;
+- AIC seules, 8 découpages : 60 justes contre 45 ; pour ce qui est publié
+  (ville + pays), 53,8 justes contre 40,9, avec le même nombre d'erreurs
+  (7,5).
+
+Hors AIC, le gain est surestimé : les coordonnées du gold Wikidata viennent
+de la même source que la vérification des lieux de Gemma.
+
+Le lieu exact reste rare (environ 1,5 prédiction par découpage sur l'AIC) et
+n'atteint pas le minimum de la règle D. L'entraînement final est décrit dans
+`docs/v16_training_instructions.md`.
+
 ## 7. Fichiers de code
 
 | Fichier | Rôle |
 |---|---|
 | `src/data/filtering_logreg.py` | Candidats, features, étiquettes, entraînement, prédiction, évaluation |
 | `src/data/nli.py` | Scores NLI zero-shot avec cache (features `nli_*`) |
+| `src/data/llm_places.py` | Lecture des lieux par un LLM local (Ollama), vérification, features `llm_*` |
+| `src/data/llm_candidates.py` | Lieux précis confirmés du LLM ajoutés aux candidats (v16) |
 | `src/geolocation/gazetter.py` | GeoNames, client Nominatim avec cache, distance |
 | `src/api/aic.py` | API et dump AIC, enrichissement |
 | `src/run_pipeline.py` | Ligne de commande `train` / `audit-labels` / `predict` / `train-legacy` |

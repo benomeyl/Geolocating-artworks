@@ -370,6 +370,37 @@ def test_city_ground_truth_does_not_validate_an_exact_place_prediction():
     assert metrics["false_negatives"] == 1
 
 
+def test_decisions_by_level_count_only_the_level_each_artwork_is_published_at():
+    import pandas as pd
+
+    # "city-right" crosses both the city and the country thresholds: it is
+    # published at city only. "portrait" (no place shown) is published at
+    # country and is wrong there.
+    table = pd.DataFrame([
+        {"artwork_id": "city-right", "candidate_level": "city", "label_status": "match", "label_level": "city"},
+        {"artwork_id": "portrait", "candidate_level": "city", "label_status": "negative", "label_level": "none"},
+    ])
+    levels = {
+        "exact_place": {"status": "insufficient_positive_groups", "threshold": None},
+        "neighborhood": {"status": "insufficient_positive_groups", "threshold": None},
+        "city": {"status": "active", "threshold": 0.5},
+        "region": {"status": "insufficient_positive_groups", "threshold": None},
+        "country": {"status": "active", "threshold": 0.5},
+    }
+    specificity = {level: index for index, level in enumerate(levels)}
+
+    metrics = evaluate_hierarchical_work_predictions(
+        table,
+        {0: {"city": 0.9, "country": 0.9}, 1: {"city": 0.2, "country": 0.8}},
+        levels,
+        specificity,
+        records={"city-right": "depicted", "portrait": "none"},
+    )
+
+    assert metrics["decisions_by_level"]["city"] == {"predictions": 1, "true_positives": 1}
+    assert metrics["decisions_by_level"]["country"] == {"predictions": 1, "true_positives": 0}
+
+
 def test_nested_grouped_evaluation_measures_outer_work_predictions():
     import pandas as pd
 

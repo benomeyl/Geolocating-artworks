@@ -30,7 +30,9 @@ from data.filtering_logreg import (  # noqa: E402
     train_hierarchical_model,
 )
 from run_pipeline import (  # noqa: E402
+    PUBLICATION_PRECISION,
     deployable_levels,
+    deployment_rule_text,
     file_sha256,
     load_artwork_records,
     print_repeated_cv_report,
@@ -49,6 +51,10 @@ def main():
     parser.add_argument("--outer-splits", type=int, default=5)
     parser.add_argument("--outer-repeats", type=int, default=20)
     parser.add_argument("--jobs", type=int, default=8)
+    parser.add_argument(
+        "--publication-precision", type=float, default=PUBLICATION_PRECISION,
+        help=f"Précision de publication d'un niveau (règle D, défaut {PUBLICATION_PRECISION}).",
+    )
     args = parser.parse_args()
 
     extra = {}
@@ -71,12 +77,10 @@ def main():
         )
         model["repeated_cv_metrics"] = repeated
     model["deployable_levels"] = deployable_levels(
-        model, nested, options["minimum_prediction_groups"], options["minimum_predictions"], repeated
+        model, nested, options["minimum_prediction_groups"], options["minimum_predictions"], repeated,
+        publication_precision=args.publication_precision,
     )
-    model["deployment_rule"] = (
-        "mean precision over shuffled partitions >= target and pooled Wilson lower bound >= target - 0.05"
-        if repeated is not None else "fixed-partition precision >= target"
-    )
+    model["deployment_rule"] = deployment_rule_text(repeated, args.publication_precision)
     model["training_metadata"] = {
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "records_file": str(args.records),

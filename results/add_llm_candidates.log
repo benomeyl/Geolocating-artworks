@@ -1,0 +1,9 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/benoitmeylan/Documents/EPFL/Geolocating-artworks/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[info] 547 œuvres chargées depuis data/raw/gold_standard/gold_dataset.json.
+[info] 442 œuvres enrichies depuis le dump AIC.
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  89%|████████▊ | 179/202 [00:00<00:00, 1765.11it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 1746.14it/s]
+[info] {'lieux vérifiés': 172, 'absents du texte': 1, 'déjà candidats': 90, 'nouveaux': 81, 'déplacés (fix)': 53}
+[ok] results/feature_table_v16_add.pkl : 1193 candidats ; bon lieu exact pour 106 œuvres
+[ok] results/feature_table_v16_fix.pkl : 1140 candidats ; bon lieu exact pour 105 œuvres

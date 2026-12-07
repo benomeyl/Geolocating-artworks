@@ -25,12 +25,14 @@ from data.filtering_logreg import (  # noqa: E402
     extract_all_candidates,
     filter_by_keywords,
     model_uses_llm,
+    model_uses_llm_candidates,
     model_uses_nli,
     predict_with_hierarchical_model,
 )
 from data.llm_places import LocalLlm  # noqa: E402
 from data.nli import NliScorer  # noqa: E402
 from geolocation.gazetter import NominatimClient  # noqa: E402
+from geolocation.wikidata import WikidataClient  # noqa: E402
 from run_pipeline import load_ner_pipeline  # noqa: E402
 
 
@@ -119,6 +121,7 @@ def prediction_row(record, result, model, matched_keywords=None, validated_level
         ),
         "place": (shown or {}).get("place"),
         "candidate_level": (shown or {}).get("candidate_level"),
+        "from_llm": (shown or {}).get("from_llm"),
         "resolved_name": geolocation.get("name"),
         "latitude": geolocation.get("latitude"),
         "longitude": geolocation.get("longitude"),
@@ -127,12 +130,16 @@ def prediction_row(record, result, model, matched_keywords=None, validated_level
         "resolved_country": hierarchy.get("country"),
         "model_score": decision.get("model_score"),
         "empirical_precision": decision.get("confidence"),
+        "precision_interval": (
+            "{:.2f}–{:.2f}".format(*decision["confidence_interval"])
+            if None not in (decision.get("confidence_interval") or [None]) else None
+        ),
         "near_miss_place": near_miss[1]["place"] if near_miss else None,
         "near_miss_level": near_miss[2] if near_miss else None,
         "near_miss_margin": round(near_miss[0], 3) if near_miss else None,
         "candidate_count": len(candidates),
         "candidates": " | ".join(
-            f"{candidate['place']} [{candidate.get('candidate_level') or '?'}]"
+            f"{candidate['place']} [{candidate.get('candidate_level') or '?'}{'; LLM' if candidate.get('from_llm') else ''}]"
             for candidate in candidates
         ),
         "llm_depicts_place": llm_answer.get("depicts_place") if llm_answer else None,
@@ -208,6 +215,7 @@ def main():
             nli_scorer=NliScorer() if model_uses_nli(model) else None,
             llm=LocalLlm(args.llm_model, think=False if args.llm_model.startswith("qwen3") else None)
             if model_uses_llm(model) else None,
+            wikidata_client=WikidataClient() if model_uses_llm_candidates(model) else None,
         )
     finally:
         if gazetteer_conn is not None:

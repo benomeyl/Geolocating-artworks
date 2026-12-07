@@ -27,11 +27,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from data.filtering_logreg import (  # noqa: E402
     GEOGRAPHIC_LEVELS,
-    GEOGRAPHIC_TARGET_PRECISION,
     evaluate_repeated_grouped_cv,
     wilson_interval,
 )
-from run_pipeline import _repeated_level_is_deployable, load_artwork_records  # noqa: E402
+from run_pipeline import PUBLICATION_PRECISION, _repeated_level_is_deployable, load_artwork_records  # noqa: E402
 
 # Same defaults as `run_pipeline.py train`.
 TRAINING_OPTIONS = {
@@ -50,19 +49,20 @@ WORST_CASE_MARGIN = 0.05
 
 
 def published_counts(run, levels):
-    """True and false positives of one partition restricted to the deployed levels."""
-    tp = sum(run["metrics_by_level"][level]["true_positives"] for level in levels)
-    fp = sum(run["metrics_by_level"][level]["false_positives"] for level in levels)
+    """True and false positives of one partition restricted to the deployed levels (artworks published there)."""
+    by_level = run.get("decisions_by_level") or run["metrics_by_level"]
+    tp = sum(by_level[level]["true_positives"] for level in levels)
+    fp = sum(by_level[level]["false_positives"] for level in levels)
     return tp, fp
 
 
-def summarize(name, repeated, minimum_predictions):
+def summarize(name, repeated, minimum_predictions, publication_precision=PUBLICATION_PRECISION):
     """Work metrics, per-level precision and rule-D deployable levels of one variant."""
     runs = repeated["runs"]
     deployed = [
         level for level in GEOGRAPHIC_LEVELS
         if _repeated_level_is_deployable(
-            level, GEOGRAPHIC_TARGET_PRECISION[level], repeated, minimum_predictions, WORST_CASE_MARGIN
+            level, publication_precision, repeated, minimum_predictions, WORST_CASE_MARGIN
         )
     ]
     published = [published_counts(run, deployed) for run in runs]
@@ -72,12 +72,13 @@ def summarize(name, repeated, minimum_predictions):
     for metric in ("precision", "recall", "true_positives", "false_positives"):
         values = [run[metric] for run in runs]
         print(f"  {metric:16s} {np.mean(values):7.3f} ± {np.std(values):.3f}  (min {min(values):.3f}, max {max(values):.3f})")
-    print("  niveau          précision moy. (min)   prédictions/découpage   FP total")
+    by_level = "decisions_by_level" if "decisions_by_level" in runs[0] else "metrics_by_level"
+    print(f"  niveau          précision moy. (min)   prédictions/découpage   FP total   ({by_level})")
     for level in GEOGRAPHIC_LEVELS:
-        precisions = [run["metrics_by_level"][level]["precision"] for run in runs]
+        precisions = [run[by_level][level]["precision"] for run in runs]
         known = [value for value in precisions if value is not None]
-        predictions = [run["metrics_by_level"][level]["predictions"] for run in runs]
-        false_positives = sum(run["metrics_by_level"][level]["false_positives"] for run in runs)
+        predictions = [run[by_level][level]["predictions"] for run in runs]
+        false_positives = sum(run[by_level][level]["false_positives"] for run in runs)
         mean = f"{np.mean(known):.3f} ({min(known):.3f})" if known else "n/a"
         flag = "  déployé" if level in deployed else ""
         print(f"  {level:14s}  {mean:20s}  {np.mean(predictions):6.1f}                 {false_positives:4d}{flag}")
@@ -119,6 +120,10 @@ def main():
     parser.add_argument("--repeats", type=int, default=20)
     parser.add_argument("--jobs", type=int, default=8)
     parser.add_argument("--output", type=Path, default=None, help="JSON des métriques par découpage.")
+    parser.add_argument(
+        "--publication-precision", type=float, default=PUBLICATION_PRECISION,
+        help=f"Précision de publication d'un niveau (règle D, défaut {PUBLICATION_PRECISION}).",
+    )
     args = parser.parse_args()
 
     records = load_artwork_records(args.records, args.aic_dump_dir)
@@ -136,7 +141,7 @@ def main():
         repeated = evaluate_repeated_grouped_cv(
             records, table, repeats=args.repeats, n_jobs=args.jobs, n_splits=5, training_options=options
         )
-        summary = summarize(name, repeated, options["minimum_predictions"])
+        summary = summarize(name, repeated, options["minimum_predictions"], args.publication_precision)
         results[name] = {"table": table_path, "options": options, "summary": summary, "runs": repeated["runs"]}
         if len(results) > 1:
             reference_name = next(iter(results))
